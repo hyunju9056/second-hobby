@@ -247,7 +247,7 @@ function view(){const v=S.v;let h='';
  <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">주인공을 골라 주세요</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
  <button class="go" data-go="self">나한테 맞는 놀거리 찾기<small>질문 15개 · 3분 · 가족이랑 공유하기</small></button></section>
  <p class="oneline">결과로 <b>내 유형</b>과 <b>동네 활동</b>을 알려 드리고, 모집이 닫혀 있으면 <b>열릴 때 알림</b>까지 드려요.</p>
- <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님이 어떤 유형일지 예측한 뒤 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 결과에 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
+ <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님 유형을 예측하고 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
  <p class="note">현재 시험판입니다 (__UPDATED__)<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
  else if(v==='kid1'){setProg(1,5,'자녀 예측 1/5');h=`<h2>누구의 유형을 맞혀 볼까요?</h2><div class="opts two" id="par"><button class="opt ${S.kid.par==='아빠'?'on':''}" data-par="아빠">아빠</button><button class="opt ${S.kid.par==='엄마'?'on':''}" data-par="엄마">엄마</button></div>
  <h3>부모님이 부르는 내 이름</h3><input type="text" id="kn" maxlength="10" placeholder="예: 현주" value="${esc(S.kid.name)}"><p class="muted" style="margin-top:8px">결과 화면에 "○○이의 예측"으로 나와요.</p><div class="row"><button class="btn" data-next="kid2">다음</button></div><button class="back" data-go="start">← 처음으로</button>`}
