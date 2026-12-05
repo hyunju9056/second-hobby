@@ -248,7 +248,7 @@ function view(){const v=S.v;let h='';
  <button class="go" data-go="self">나한테 맞는 놀거리 찾기<small>질문 15개 · 3분 · 가족이랑 공유하기</small></button></section>
  <p class="oneline">결과로 <b>내 유형</b>과 <b>동네 활동</b>을 알려 드리고, 모집이 닫혀 있으면 <b>열릴 때 알림</b>까지 드려요.</p>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님이 어떤 유형일지 예측한 뒤 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 결과에 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
- <p class="note">시험판입니다. 활동 정보 최신 업데이트 __UPDATED__ · 신청 전 기관에 한 번 더 확인해 주세요.</p></div>`}
+ <p class="note">현재 시험판입니다 (__UPDATED__)<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
  else if(v==='kid1'){setProg(1,5,'자녀 예측 1/5');h=`<h2>누구의 유형을 맞혀 볼까요?</h2><div class="opts two" id="par"><button class="opt ${S.kid.par==='아빠'?'on':''}" data-par="아빠">아빠</button><button class="opt ${S.kid.par==='엄마'?'on':''}" data-par="엄마">엄마</button></div>
  <h3>부모님이 부르는 내 이름</h3><input type="text" id="kn" maxlength="10" placeholder="예: 현주" value="${esc(S.kid.name)}"><p class="muted" style="margin-top:8px">결과 화면에 "○○이의 예측"으로 나와요.</p><div class="row"><button class="btn" data-next="kid2">다음</button></div><button class="back" data-go="start">← 처음으로</button>`}
  else if(v==='kid2'){setProg(2,5,'자녀 예측 2/5');h=`<h2>우리 ${esc(S.kid.par)}는 무슨 유형일까요?</h2><div class="opts two">${K.map(k=>`<button class="opt ${S.kid.t===k?'on':''}" data-kt="${k}">${T[k].n}<small>${esc(T[k].l)}</small></button>`).join('')}</div><button class="back" data-go="kid1">← 이전</button>`}
@@ -276,7 +276,7 @@ function result(){const r=score(S.a),t={...T[r.w],sh:gw(T[r.w].sh)},kid=S.kid,wh
  <h3>결과가 ${who==='저'?'저와':esc(who)+'와'} 맞나요?</h3><div class="fb">${['맞다','반쯤','아니다'].map((x,n)=>`<button class="opt ${S.fb===n?'on':''}" data-fb="${n}">${x}</button>`).join('')}</div>${S.fb!=null?'<p class="muted" style="margin-top:10px">고맙습니다. 다음 버전에 꼭 반영할게요.</p>':''}
  ${SUPPORT_URL?`<div class="support"><b>도움이 되셨나요?</b><p>혼자 만들고 있는 서비스예요. 커피 한 잔 값 후원은 아직 조사 못 한 동네를 늘리는 데 쓸게요.</p><a class="btn sun" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">커피 한 잔 후원하기</a></div>`:''}
  <div class="row"><button class="btn sec" data-go="start">처음부터 다시</button></div>
- <p class="note">시험판입니다. 활동 정보 최신 업데이트 __UPDATED__ · 신청 전 기관에 한 번 더 확인해 주세요.</p></div>`}
+ <p class="note">현재 시험판입니다 (__UPDATED__)<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.classList.contains('back')&&HOK&&HP>0){history.back();return}
  if(d.go){const g=d.go;if(g==='start'){reset();}else if(g==='self'){S.mode='self';S.v='q';S.i=0;S.a=[];S.tm=[];S.pv=null;S.rgOther=''}else if(g==='kid'){S.mode='kid';S.kid={par:PAR(),name:'',t:null,a:[],qi:0};S.v='kid1'}else if(g==='kid1'||g==='kid2'||g==='hand')S.v=g;else if(g==='kidqb'){S.kid.qi--;S.v='kidq'}else if(g==='q0'){S.v='q';S.i=0;S.a=[];S.tm=[];S.pv=null;S.rgOther=''}view();return}
