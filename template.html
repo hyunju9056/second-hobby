@@ -218,9 +218,9 @@ function view(){const v=S.v;let h='';
  else if(v==='hand'){setProg(5,5,'예측 완료');h=`<h1>예측 완료!</h1><p>이제 이 화면을 <b>${esc(S.kid.par)}</b>께 건네 드리세요. ${esc(S.kid.par)}가 답을 마치면 누가 맞혔는지 바로 나와요.</p><div class="box kid"><b>${esc(S.kid.par)}께 보여 드릴 말</b><p style="margin:8px 0 0">${esc(S.kid.name||'자녀')}${S.kid.name?'(이)가':''} 보낸 질문 15개예요. 3분이면 끝나요. 버튼만 누르시면 됩니다.</p></div><div class="row"><button class="btn sun" data-go="q0">${esc(S.kid.par)} 시작하기</button></div><p class="note">정식판에서는 이 단계에서 카카오톡으로 링크를 보내고, 예측은 링크 안에 담겨 함께 전달돼요.</p>`}
  else if(v==='q'){const i=S.i,q=Q[i];setProg(i,15,(i+1)+' / 15'+(i>=10?' · 거의 다 왔어요':''));
   h=`<div class="fade"><h2>${esc(q.q)}</h2>${q.h?`<p class="muted" style="margin-top:-12px">${esc(q.h)}</p>`:''}<div class="opts ${q.two?'two':''}">${q.o.map((x,n)=>`<button class="opt ${q.multi&&S.tm.includes(n)?'on':''}" data-a="${n}" ${q.multi?`aria-pressed="${S.tm.includes(n)}"`:''}>${esc(x.t)}</button>`).join('')}</div>
-  ${q.multi?`<div class="row"><button class="btn" data-multi ${S.tm.length?'':'disabled style="opacity:.45"'}>다음</button></div>`:''}${i?'<button class="back" data-prev>← 이전 질문</button>':''}</div>`}
+  ${q.multi?`<div class="row"><button class="btn" data-multi ${S.tm.length?'':'disabled style="opacity:.45"'}>다음</button></div>`:''}${i?'<button class="back" data-prev>← 이전 질문</button>':`<button class="back" data-go="${S.mode==='kid'?'hand':'start'}">← 이전</button>`}</div>`}
  else if(v==='res'){setProg(null);h=result()}
- app.innerHTML=h;window.scrollTo(0,0)}
+ app.innerHTML=h;window.scrollTo(0,0);hist()}
 function result(){const r=score(S.a),t={...T[r.w],sh:gw(T[r.w].sh)},kid=S.kid,who=S.mode==='kid'?kid.par:'저';
  let kidBox='';if(S.mode==='kid'){const hit=KIDQ.filter((qi,j)=>kid.a[j]===S.a[qi]).length,typeOk=kid.t===r.w;
   kidBox=`<div class="box kid"><b>${esc(kid.name||'자녀')}의 예측 결과</b><p style="margin:6px 0">예측: ${T[kid.t].n} → 실제: <b>${t.n}</b> ${typeOk?'정답!':''}</p><div class="score">${typeOk?'유형 적중 + ':''}답 ${hit}/3</div><p class="muted" style="margin:8px 0 0">${hit===3&&typeOk?`${esc(kid.par)}를 정말 잘 아시네요.`:hit>=2?`꽤 잘 아시는 편이에요.`:`${esc(kid.par)}에게 몰랐던 면이 있었네요.`}</p></div>`}
@@ -238,7 +238,8 @@ function result(){const r=score(S.a),t={...T[r.w],sh:gw(T[r.w].sh)},kid=S.kid,wh
  <div class="row"><button class="btn sec" data-go="start">처음부터 다시</button></div>
  <p class="note">시험판입니다. 활동 정보와 모집 일정은 2026년 12월에 각 지역 기관을 조사한 것이며 일부는 추정이에요. 정식판에서는 카카오톡 공유 미리보기와 응답 저장(구글 시트)이 붙습니다.</p></div>`}
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.go){const g=d.go;if(g==='start'){reset();}else if(g==='self'){S.mode='self';S.v='q';S.i=0;S.a=[];S.tm=[]}else if(g==='kid'){S.mode='kid';S.kid={par:PAR(),name:'',t:null,a:[],qi:0};S.v='kid1'}else if(g==='kid1'||g==='kid2')S.v=g;else if(g==='kidqb'){S.kid.qi--;S.v='kidq'}else if(g==='q0'){S.v='q';S.i=0;S.a=[];S.tm=[]}view();return}
+ if(b.classList.contains('back')&&HOK&&HP>0){history.back();return}
+ if(d.go){const g=d.go;if(g==='start'){reset();}else if(g==='self'){S.mode='self';S.v='q';S.i=0;S.a=[];S.tm=[]}else if(g==='kid'){S.mode='kid';S.kid={par:PAR(),name:'',t:null,a:[],qi:0};S.v='kid1'}else if(g==='kid1'||g==='kid2'||g==='hand')S.v=g;else if(g==='kidqb'){S.kid.qi--;S.v='kidq'}else if(g==='q0'){S.v='q';S.i=0;S.a=[];S.tm=[]}view();return}
  if(d.g){S.g=d.g;view();return}
  if(d.par){S.kid.par=d.par;S.g=d.par==='엄마'?'f':'m';S.kid.name=document.getElementById('kn').value;view();return}
  if(d.next==='kid2'){S.kid.name=document.getElementById('kn').value.trim();S.v='kid2';view();return}
@@ -259,6 +260,15 @@ app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  if(d.fb!=null){S.fb=+d.fb;send({type:'feedback',fb:['맞다','반쯤','아니다'][S.fb]});try{localStorage.setItem('fb-'+Date.now(),JSON.stringify({a:S.a,fb:S.fb}))}catch(_){}view();return}
  if(b.id==='copyB'){send({type:'share'});const txt=document.getElementById('shareT').textContent;Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent='복사됐어요! 카톡에 붙여 넣으세요'},()=>{b.textContent='복사가 안 되면 위 글을 길게 눌러 복사하세요'})}
 });
+// 휴대폰·브라우저 뒤로가기: 화면마다 기록을 남겨 이전 화면으로 돌아가게 함
+const HS=[];let HP=-1,HOK=true;
+function hist(){const k=S.v+'|'+S.i+'|'+(S.kid?S.kid.qi:'')+'|'+S.mode;if(HP>=0&&HS[HP].k===k)return;const st={k,s:JSON.parse(JSON.stringify(S))};
+ if(HP<0){HS[0]=st;HP=0;try{history.replaceState({hp:0},'')}catch(_){HOK=false}return}
+ HS.length=HP+1;HS.push(st);HP++;if(HOK)try{history.pushState({hp:HP},'')}catch(_){HOK=false}}
+addEventListener('popstate',e=>{const p=e.state&&typeof e.state.hp==='number'?e.state.hp:0;if(!HS[p])return;HP=p;
+ const c=S,n=JSON.parse(JSON.stringify(HS[p].s));n.a=c.a.slice();n.tm=c.tm.slice();
+ if(n.kid&&c.kid&&n.mode===c.mode){n.kid.a=c.kid.a.slice();n.kid.name=c.kid.name;n.kid.t=c.kid.t;n.kid.par=c.kid.par}
+ Object.assign(n,{rid:c.rid,saved:c.saved,al:c.al,fb:c.fb,g:c.g});S=n;view()});
 view();
 }
 </script>
