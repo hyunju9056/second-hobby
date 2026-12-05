@@ -66,12 +66,15 @@ for rg, n in Counter(a['rg'] for a in out).items():
     regs.append(dict(rg=rg, pv=pv, lab=lab, n=n))
 print('regions', [(r['pv'], r['lab']) for r in regs])
 t = open(os.path.join(HERE, 'template.html')).read()
+t = t.replace('__UPDATED__', datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y.%m.%d'))
 t = t.replace('__REGS__', json.dumps(regs, ensure_ascii=False).replace('</', '<\\/'))
 cfg = os.path.join(HERE, 'config.json')
 save_url = json.load(open(cfg)).get('save_url', '') if os.path.exists(cfg) else ''
 if save_url: t = t.replace('__SAVE_URL__', save_url)
 kakao = json.load(open(cfg)).get('kakao_js_key', '') if os.path.exists(cfg) else ''
 if kakao and re.fullmatch(r'[0-9a-f]{32}', kakao): t = t.replace('__KAKAO__', kakao)
+support = json.load(open(cfg)).get('support_url', '') if os.path.exists(cfg) else ''
+if re.match(r'https://(toss\.me|qr\.kakaopay\.com|link\.kakaopay\.com)/', support or ''): t = t.replace('__SUPPORT__', support)
 
 # 유형별 공유 주소 /t/<유형>/, /t/<유형>-f/ : 카톡 미리보기에 유형 그림이 뜨고, 열면 첫 화면으로 보냄
 SITE = 'https://2ndlife-liard.vercel.app/'

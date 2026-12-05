@@ -59,6 +59,7 @@ p{margin:0 0 14px}
 .about{margin-top:40px;display:block;padding:0;background:none}.about h3{margin:0 0 8px;font-size:20px}.about p{margin:0 0 10px;font-size:17px;color:var(--soft)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--ink)}
 .pinfo{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55;color:var(--soft)}
+.support{margin-top:30px;background:var(--card);border-radius:16px;padding:18px 18px 16px;text-align:center}.support b{font-size:18px}.support p{margin:6px 0 14px;font-size:15px;color:var(--soft)}.support .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:auto;min-height:50px;padding:12px 24px;font-size:17px}
 .selfbox{margin-top:22px}
 .glab{font-weight:800;margin:0 0 8px;font-size:19px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--blue);border-radius:16px;overflow:hidden;max-width:360px}
@@ -193,6 +194,7 @@ const GS=(typeof google!=='undefined'&&google.script&&google.script.run)?google.
 const REF=(r=>r==='__'+'REF__'?'':r)(document.documentElement.dataset.ref||'')||(()=>{try{return(new URLSearchParams(location.search).get('ref')||'').replace(/[^\w-]/g,'').slice(0,30)}catch(_){return''}})();
 const SITE='https://2ndlife-liard.vercel.app/';
 const KAKAO_KEY=(k=>k.startsWith('__')?'':k)('__KAKAO__');
+const SUPPORT_URL=(u=>u.startsWith('__')?'':u)('__SUPPORT__');
 const SAVE_URL=(u=>u.startsWith('__')?'':u)('__SAVE_URL__');
 function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
 const reset=()=>{const g=S&&S.g||'m';S={g,v:'start',i:0,a:[],tm:[],mode:'self',kid:null,fb:null,al:[],alOpen:null,alWho:null,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),saved:false,recs:[]}};
@@ -239,13 +241,12 @@ function recommend(r){const rg=REG[S.a[10]]||null;if(!rg)return{list:[],thin:fal
  return{list,thin:good.filter(o=>o.fit===2).length<2}}
 function view(){const v=S.v;let h='';
  if(v==='start'){setProg(null);h=`<div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
- <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>우리 동네에 이렇게<br>놀 게 많았다니</h1><p class="lead"><b>내 안의 숨은 재주, 찾아 드려요.</b> 구청·복지관·평생학습관의 저렴한 취미·배움·봉사·작은 일 가운데 내 성향에 맞는 것만 쏙쏙 뽑아 드려요.</p>
+ <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>우리 동네 놀거리 찾기</h1><p class="lead">그동안 몰라서 놓쳤던 근처의 취미·배움·봉사·작은 일 중 내 성향에 맞는 것만 쏙쏙 뽑아서 알려 드려요.</p>
  <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">주인공을 골라 주세요</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
  <button class="go" data-go="self">내 새로운 취미 찾아보기<small>질문 15개 · 3분</small></button></section>
  <ol class="steps" aria-label="이렇게 진행돼요"><li><b>질문 15개에 답하기</b><span>오래 고민 말고 버튼만 누르면 돼요.</span></li><li><b>8가지 유형 중 내 유형 확인</b><span>결과 카드는 가족 단톡방에 바로 나눌 수 있어요.</span></li><li><b>우리 동네 활동 추천</b><span>비용·요일·모집 일정까지 보여 드리고, 모집이 닫혀 있으면 열릴 때 알려 드려요.</span></li></ol>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님이 어떤 유형일지 예측한 뒤 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 결과에 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
- <section class="about"><h3>왜 만들었나요?</h3><p>동네에는 싸고 좋은 프로그램이 많은데, 어디서 언제 모집하는지 몰라서 놓치는 경우가 많아요. 그래서 기관마다 흩어진 정보를 한곳에 모았어요.</p><p class="tags"><span>회원가입 없음</span><span>무료</span><span>광고 없음</span></p></section>
- <p class="note">시험판입니다. ${REGSUM} 활동은 2026년 12월에 조사한 실제 정보이고, 신청 전 기관에 한 번 더 확인해 주세요.</p>`}
+ <p class="note">시험판입니다. 활동 정보 최신 업데이트 __UPDATED__ · 신청 전 기관에 한 번 더 확인해 주세요.</p>`}
  else if(v==='kid1'){setProg(1,5,'자녀 예측 1/5');h=`<h2>누구의 유형을 맞혀 볼까요?</h2><div class="opts two" id="par"><button class="opt ${S.kid.par==='아빠'?'on':''}" data-par="아빠">아빠</button><button class="opt ${S.kid.par==='엄마'?'on':''}" data-par="엄마">엄마</button></div>
  <h3>부모님이 부르는 내 이름</h3><input type="text" id="kn" maxlength="10" placeholder="예: 현주" value="${esc(S.kid.name)}"><p class="muted" style="margin-top:8px">결과 화면에 "○○이의 예측"으로 나와요.</p><div class="row"><button class="btn" data-next="kid2">다음</button></div><button class="back" data-go="start">← 처음으로</button>`}
  else if(v==='kid2'){setProg(2,5,'자녀 예측 2/5');h=`<h2>우리 ${esc(S.kid.par)}는 무슨 유형일까요?</h2><div class="opts two">${K.map(k=>`<button class="opt ${S.kid.t===k?'on':''}" data-kt="${k}">${T[k].n}<small>${esc(T[k].l)}</small></button>`).join('')}</div><button class="back" data-go="kid1">← 이전</button>`}
@@ -271,8 +272,9 @@ function result(){const r=score(S.a),t={...T[r.w],sh:gw(T[r.w].sh)},kid=S.kid,wh
  <h3>공유하기</h3><div class="sharetxt" id="shareT">${esc(shareKid)}</div><div class="row">${KAKAO_KEY?`<button class="btn kakao" id="kakaoB" data-w="${r.w}">카카오톡으로 보내기</button>`:''}<button class="btn sec" id="copyB">문구 복사하기</button></div>
  <h3>${rgName}에서 해 볼 만한 활동</h3>${recHtml}${go}
  <h3>결과가 ${who==='저'?'저와':esc(who)+'와'} 맞나요?</h3><div class="fb">${['맞다','반쯤','아니다'].map((x,n)=>`<button class="opt ${S.fb===n?'on':''}" data-fb="${n}">${x}</button>`).join('')}</div>${S.fb!=null?'<p class="muted" style="margin-top:10px">고맙습니다. 다음 버전에 꼭 반영할게요.</p>':''}
+ ${SUPPORT_URL?`<div class="support"><b>도움이 되셨나요?</b><p>혼자 만들고 있는 서비스예요. 커피 한 잔 값 후원은 아직 조사 못 한 동네를 늘리는 데 쓸게요.</p><a class="btn sun" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">커피 한 잔 후원하기</a></div>`:''}
  <div class="row"><button class="btn sec" data-go="start">처음부터 다시</button></div>
- <p class="note">시험판입니다. 활동 정보와 모집 일정은 2026년 12월에 각 지역 기관을 조사한 것이며 일부는 추정이에요. 정식판에서는 카카오톡 공유 미리보기와 응답 저장(구글 시트)이 붙습니다.</p></div>`}
+ <p class="note">시험판입니다. 활동 정보 최신 업데이트 __UPDATED__ · 신청 전 기관에 한 번 더 확인해 주세요.</p></div>`}
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.classList.contains('back')&&HOK&&HP>0){history.back();return}
  if(d.go){const g=d.go;if(g==='start'){reset();}else if(g==='self'){S.mode='self';S.v='q';S.i=0;S.a=[];S.tm=[];S.pv=null;S.rgOther=''}else if(g==='kid'){S.mode='kid';S.kid={par:PAR(),name:'',t:null,a:[],qi:0};S.v='kid1'}else if(g==='kid1'||g==='kid2'||g==='hand')S.v=g;else if(g==='kidqb'){S.kid.qi--;S.v='kidq'}else if(g==='q0'){S.v='q';S.i=0;S.a=[];S.tm=[];S.pv=null;S.rgOther=''}view();return}
