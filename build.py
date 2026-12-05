@@ -59,6 +59,10 @@ for rg, n in Counter(a['rg'] for a in out).items():
         pv, lab = rg.split()[0], ' '.join(rg.split()[1:])
     else:
         pv, lab = '기타', rg
+    # '지역' 열이 이미 구·시 이름이면(예: 서해구, 영종구) 그걸 이름으로 씀 (주소는 옛 구 이름일 수 있음)
+    w = rg.split()
+    if w and w[0] in SHORT: pv, w = w[0], w[1:]
+    if w and re.search(r'(구|군|시)$', w[-1]): lab = ' '.join(w)
     regs.append(dict(rg=rg, pv=pv, lab=lab, n=n))
 print('regions', [(r['pv'], r['lab']) for r in regs])
 t = open(os.path.join(HERE, 'template.html')).read()

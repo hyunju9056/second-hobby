@@ -239,8 +239,8 @@ function recommend(r){const rg=REG[S.a[10]]||null;if(!rg)return{list:[],thin:fal
  return{list,thin:good.filter(o=>o.fit===2).length<2}}
 function view(){const v=S.v;let h='';
  if(v==='start'){setProg(null);h=`<div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
- <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>나는 어떤 유형일까?</h1><p class="lead">성향에 맞는 <b>우리 동네 취미·배움·봉사·작은 일</b>을 찾아 드려요. 구청·복지관·평생학습관처럼 가깝고 저렴한 곳의 실제 프로그램이에요.</p>
- <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">어느 분이 하시나요?</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
+ <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>놀 줄 아는 내가 따로 있어요</h1><p class="lead"><b>내 안의 숨은 재주, 찾아 드려요.</b> 성향에 맞는 우리 동네 취미·배움·봉사·작은 일을 구청·복지관·평생학습관처럼 가깝고 저렴한 곳의 실제 프로그램으로 골라 드려요.</p>
+ <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">주인공을 골라 주세요</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
  <button class="go" data-go="self">내 새로운 취미 찾아보기<small>질문 15개 · 3분 · 버튼만 누르면 끝</small></button></section>
  <ol class="steps" aria-label="이렇게 진행돼요"><li><b>질문 15개에 답하기</b><span>버튼만 누르면 돼요. 3분이면 끝나요.</span></li><li><b>8가지 유형 중 내 유형 확인</b><span>결과 카드는 가족 단톡방에 바로 나눌 수 있어요.</span></li><li><b>우리 동네 활동 추천</b><span>비용·요일·모집 일정까지 보여 드리고, 모집이 닫혀 있으면 열릴 때 알려 드려요.</span></li></ol>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님이 어떤 유형일지 예측한 뒤 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 결과에 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
