@@ -35,6 +35,7 @@ PV = {'서울특별시':'서울','서울시':'서울','인천광역시':'인천'
       '광주광역시':'광주','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종','강원도':'강원','강원특별자치도':'강원','충청북도':'충북',
       '충청남도':'충남','전라북도':'전북','전북특별자치도':'전북','경상북도':'경북','경상남도':'경남','제주특별자치도':'제주'}
 SHORT = set(PV.values())
+SEOUL_GU = set('종로구 중구 용산구 성동구 광진구 동대문구 중랑구 성북구 강북구 도봉구 노원구 은평구 서대문구 마포구 양천구 강서구 구로구 금천구 영등포구 동작구 관악구 서초구 강남구 송파구 강동구'.split())
 from collections import Counter, defaultdict
 votes = defaultdict(Counter)
 for a in out:
@@ -52,6 +53,10 @@ regs = []
 for rg, n in Counter(a['rg'] for a in out).items():
     if votes[rg]:
         (pv, lab), _ = votes[rg].most_common(1)[0]
+    elif rg + '구' in SEOUL_GU or rg in SEOUL_GU:
+        pv, lab = '서울', rg if rg.endswith('구') else rg + '구'
+    elif rg.split()[0] in SHORT and len(rg.split()) > 1:
+        pv, lab = rg.split()[0], ' '.join(rg.split()[1:])
     else:
         pv, lab = '기타', rg
     regs.append(dict(rg=rg, pv=pv, lab=lab, n=n))
@@ -75,7 +80,7 @@ for k in KN.values():
         title = _h.escape(f'{m[1]} · 우리 {who}는 무슨 유형?'); desc = _h.escape(m[3] + ' · 3분 테스트로 우리 부모님 유형 알아보기')
         open(os.path.join(d_, 'index.html'), 'w').write(f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
 <title>{title}</title><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta property="og:type" content="website"><meta property="og:site_name" content="제2의 인생 유형 테스트">
+<meta property="og:type" content="website"><meta property="og:site_name" content="인생 2교시">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}t/{k}{suf}/"><meta property="og:image" content="{SITE}og/{img}.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">

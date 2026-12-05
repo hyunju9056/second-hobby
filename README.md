@@ -1,4 +1,4 @@
-# 제2의 인생 유형 테스트 (시험판)
+# 인생 2교시 · 나도 몰랐던 내 취미 (시험판)
 
 주소: https://2ndlife-liard.vercel.app/ (GitHub에 push하면 Vercel이 자동으로 다시 올림)
 
