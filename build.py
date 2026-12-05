@@ -30,10 +30,57 @@ for f in sorted(glob.glob(os.path.join(ACT_DIR, '*.xlsx'))):
             rs=d(g(r, 'rs')), re=d(g(r, 're')), cyc=g(r, 'cyc'), nx=(rec[:60] if rec and rec != '미확인' else None),
             addr=g(r, 'addr'), dong=g(r, 'dong'), ty=ty))
 json.dump(out, open(os.path.join(HERE, 'activities-tagged.json'), 'w'), ensure_ascii=False)
+# 지역마다 시·도와 이름(예: 강남구, 용인시 수지구)을 주소 열에서 알아냄
+PV = {'서울특별시':'서울','서울시':'서울','인천광역시':'인천','인천시':'인천','경기도':'경기','전라남도':'전남','부산광역시':'부산','대구광역시':'대구',
+      '광주광역시':'광주','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종','강원도':'강원','강원특별자치도':'강원','충청북도':'충북',
+      '충청남도':'충남','전라북도':'전북','전북특별자치도':'전북','경상북도':'경북','경상남도':'경남','제주특별자치도':'제주'}
+SHORT = set(PV.values())
+from collections import Counter, defaultdict
+votes = defaultdict(Counter)
+for a in out:
+    w = str(a.get('addr') or '').split()
+    if not w: continue
+    pv = PV.get(w[0], w[0] if w[0] in SHORT else None)
+    if not pv: continue
+    lab = []
+    for x in w[1:3]:
+        if re.search(r'(시|군|구)$', x): lab.append(x)
+        else: break
+        if x.endswith('구') or x.endswith('군'): break
+    if lab: votes[a['rg']][(pv, ' '.join(lab))] += 1
+regs = []
+for rg, n in Counter(a['rg'] for a in out).items():
+    if votes[rg]:
+        (pv, lab), _ = votes[rg].most_common(1)[0]
+    else:
+        pv, lab = '기타', rg
+    regs.append(dict(rg=rg, pv=pv, lab=lab, n=n))
+print('regions', [(r['pv'], r['lab']) for r in regs])
 t = open(os.path.join(HERE, 'template.html')).read()
+t = t.replace('__REGS__', json.dumps(regs, ensure_ascii=False).replace('</', '<\\/'))
 cfg = os.path.join(HERE, 'config.json')
 save_url = json.load(open(cfg)).get('save_url', '') if os.path.exists(cfg) else ''
 if save_url: t = t.replace('__SAVE_URL__', save_url)
+kakao = json.load(open(cfg)).get('kakao_js_key', '') if os.path.exists(cfg) else ''
+if kakao and re.fullmatch(r'[0-9a-f]{32}', kakao): t = t.replace('__KAKAO__', kakao)
+
+# 유형별 공유 주소 /t/<유형>/, /t/<유형>-f/ : 카톡 미리보기에 유형 그림이 뜨고, 열면 첫 화면으로 보냄
+SITE = 'https://2ndlife-liard.vercel.app/'
+import html as _h
+for k in KN.values():
+    m = re.search(k + r":\{n:'([^']*)',c:'([^']*)',l:'([^']*)'", t)
+    if not m: continue
+    for suf, img, who in (('', k, '아빠'), ('-f', k + '_f', '엄마')):
+        d_ = os.path.join(HERE, 't', k + suf); os.makedirs(d_, exist_ok=True)
+        title = _h.escape(f'{m[1]} · 우리 {who}는 무슨 유형?'); desc = _h.escape(m[3] + ' · 3분 테스트로 우리 부모님 유형 알아보기')
+        open(os.path.join(d_, 'index.html'), 'w').write(f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<title>{title}</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website"><meta property="og:site_name" content="제2의 인생 유형 테스트">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:url" content="{SITE}t/{k}{suf}/"><meta property="og:image" content="{SITE}og/{img}.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="refresh" content="0;url=../../?ref=s-{k}{suf}"></head>
+<body><p><a href="../../?ref=s-{k}{suf}">테스트 하러 가기</a></p><script>location.replace('../../?ref=s-{k}{suf}')</script></body></html>""")
 chars = {}
 for k in [x + s for x in KN.values() for s in ('', '_f')]:
     fp = os.path.join(CHAR_DIR, f'{k}.svg')
