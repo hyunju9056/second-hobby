@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko" data-ref="__REF__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제2의 인생 유형 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and warm, a little playful; big and calm for readers in their 60s-70s
+   IDEA a school award certificate (상장) the family passes around the group chat
+   PICTURE the certificate with the type's emblem drawn large; in the survey, one question card with giant buttons
+   COLOUR white ground, cobalt #1f47c8 dominant, sunflower #ffc83d support, coral #ff5b47 accent; night ink #0d1736
+   TYPE Black Han Sans for type names and titles + Noto Sans KR at 19px for everything else
+   LAYOUT one column up to 640px; cobalt band at top carries title and progress; phone is the main target */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1736);--ink:light-dark(#121a33,#eef2ff);--soft:light-dark(#5a6382,#aab4d6);--blue:light-dark(#1f47c8,#7d9bff);--band:light-dark(#1f47c8,#16245a);--sun:#ffc83d;--coral:light-dark(#e8432f,#ff7a68);--card:light-dark(#f3f6ff,#17234d);--line:light-dark(#d5dcf3,#2c3a70);--cert:light-dark(#fffdf6,#121d44)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--band);color:#fff;padding:20px max(5vw,16px) 22px}
+.top .in,.main{max-width:640px;margin:0 auto}
+.brand{font:22px/1.1 "Black Han Sans",sans-serif;letter-spacing:-.01em}
+.bar{height:10px;border-radius:5px;background:rgba(255,255,255,.22);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:5px;transition:width .3s}
+.step{font-size:16px;opacity:.85;margin-top:6px}
+.main{padding:28px max(5vw,16px) 60px}
+h1{font:clamp(32px,8vw,46px)/1.12 "Black Han Sans",sans-serif;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h2{font:clamp(26px,6.4vw,34px)/1.25 "Noto Sans KR",sans-serif;font-weight:900;margin:0 0 22px;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:21px;margin:34px 0 12px;font-weight:900}
+p{margin:0 0 14px}
+.muted{color:var(--soft);font-size:16px}
+.opts{display:grid;gap:12px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{appearance:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:500 21px/1.35 "Noto Sans KR",sans-serif;text-align:left;padding:18px 20px;border-radius:16px;min-height:68px;cursor:pointer;transition:transform .08s,border-color .15s}
+.opt:hover{border-color:var(--blue)}
+.opt:active{transform:scale(.98)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.opt small{display:block;font-size:16px;font-weight:400;opacity:.8}
+.opts.two.gsel{margin-top:8px;max-width:420px;grid-template-columns:1fr 1fr}.gsel .opt{text-align:center;font-weight:800}
+.startbtns{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:22px;align-items:stretch}
+.startbtns .opt{display:flex;flex-direction:column;justify-content:center;font-size:19px;padding:16px 14px}
+.startbtns .big{background:var(--blue);border-color:var(--blue);color:#fff;font:900 clamp(24px,6.4vw,34px)/1.25 "Noto Sans KR",sans-serif;padding:26px 22px;min-height:150px}
+.startbtns .big small{font-size:17px;margin-top:8px}
+.btn{appearance:none;border:0;background:var(--blue);color:#fff;font:700 21px/1 "Noto Sans KR",sans-serif;padding:20px 26px;border-radius:16px;min-height:64px;cursor:pointer;width:100%}
+.btn.sec{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.sun{background:var(--sun);color:#121a33}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.row>*{flex:1 1 200px}
+.back{appearance:none;background:none;border:0;color:var(--soft);font:500 17px "Noto Sans KR",sans-serif;padding:12px 0;margin-top:14px;cursor:pointer}
+input[type=text]{font:20px "Noto Sans KR",sans-serif;padding:16px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.startpic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:6px 0 26px}
+.startpic div{aspect-ratio:1;border-radius:18px;display:grid;place-items:center}
+.startpic svg{width:62%;height:62%}
+.cert{background:var(--cert);border:3px solid var(--blue);border-radius:6px;padding:10px;position:relative}
+.cert .inner{border:1.5px solid var(--blue);padding:26px clamp(16px,5vw,34px) 28px;text-align:center}
+.startpic .chc{aspect-ratio:240/250;border-radius:18px;overflow:hidden}
+.startpic .chc svg{width:100%;height:100%;display:block}
+.embc{width:min(230px,58vw);margin:16px auto 6px}
+.embc svg{width:100%;height:auto;display:block}
+.cert .kicker{font:20px "Black Han Sans",sans-serif;color:var(--blue);letter-spacing:.3em}
+.emb{width:min(180px,46vw);aspect-ratio:1;margin:14px auto 6px;border-radius:50%;display:grid;place-items:center;position:relative}
+.emb svg{width:64%;height:64%}
+.tname{font:clamp(40px,11vw,60px)/1.05 "Black Han Sans",sans-serif;margin:8px 0 10px;letter-spacing:-.02em}
+.tline{font-size:20px;font-weight:500;margin:0 auto 18px;max-width:30em}
+.cert ul{list-style:none;padding:0;margin:0 auto 18px;text-align:left;max-width:26em}
+.cert li{padding:8px 0 8px 34px;position:relative;border-top:1px dashed var(--line)}
+.cert li::before{content:"";position:absolute;left:4px;top:17px;width:16px;height:9px;border-left:3px solid var(--coral);border-bottom:3px solid var(--coral);transform:rotate(-45deg)}
+.seal{position:absolute;right:18px;bottom:18px;width:74px;height:74px;border-radius:50%;border:3px solid var(--coral);color:var(--coral);display:grid;place-items:center;font:15px/1.15 "Black Han Sans",sans-serif;text-align:center;transform:rotate(-12deg);opacity:.85}
+.decl{font-size:17px;color:var(--soft);margin:0 90px 0 0;text-align:left}
+.also{display:inline-block;background:var(--sun);color:#121a33;border-radius:999px;padding:6px 16px;font-size:17px;font-weight:700;margin-bottom:16px}
+.box{background:var(--card);border-radius:18px;padding:20px 22px;margin-top:16px}
+.kid{border:3px solid var(--sun)}
+.score{font:clamp(40px,10vw,54px)/1 "Black Han Sans",sans-serif;color:var(--coral)}
+.act{background:var(--card);border-radius:18px;padding:18px 20px;margin-bottom:12px;border-left:8px solid var(--blue)}
+.act b{display:block;font-size:20px;line-height:1.35}
+.act .org{color:var(--soft);font-size:16px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.chip{font-size:15px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.stt{font-weight:900;font-size:17px;margin-bottom:4px}
+.stt span{font-weight:500;color:var(--soft)}
+.why{font-size:16px;margin:0 0 10px;color:var(--ink);background:var(--bg);border-radius:10px;padding:6px 10px;display:inline-block}
+.alert{margin-top:12px;min-height:54px;font-size:18px;padding:14px}
+.alert.done{border-color:#2f8a3c;color:#2f8a3c}
+.alf{margin-top:14px;background:var(--bg);border-radius:14px;padding:16px}
+.alf label{display:block;font-weight:700;font-size:17px;margin-bottom:6px}
+.alf input[type=tel]{font:20px "Noto Sans KR",sans-serif;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.alf .cons{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:16px;margin:12px 0 4px}
+.alf .cons input{width:24px;height:24px;flex:none;margin-top:2px}
+.err{color:var(--coral);font-size:16px;min-height:1em;margin:4px 0 10px}
+.act dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:17px}
+.act dt{color:var(--soft)}
+.act dd{margin:0;overflow-wrap:anywhere}
+.act a{color:var(--blue);font-weight:700}
+.sharetxt{background:var(--bg);border:2px dashed var(--line);border-radius:14px;padding:16px;font-size:18px;white-space:pre-wrap}
+.fb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fb .opt{text-align:center;padding:14px 8px;min-height:58px}
+.note{font-size:15px;color:var(--soft);margin-top:30px;border-top:1px solid var(--line);padding-top:14px}
+.fade{animation:in .25s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}.bar i{transition:none}}
+@media(max-width:420px){.opts.two{grid-template-columns:minmax(0,1fr)}.decl{margin-right:0;margin-bottom:84px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="brand">제2의 인생 유형 테스트</div><div id="prog" hidden><div class="bar"><i id="barI"></i></div><div class="step" id="stepT"></div></div></div></header>
+<main class="main" id="app"><h1>잠시만요…</h1></main>
+<script type="application/json" id="acts">__ACTS__</script>
+<script type="application/json" id="chars">__CHARS__</script>
+<script>
+{
+const ACTS=JSON.parse(document.getElementById('acts').textContent).filter(a=>a.nm&&a.nm!=='미확인'&&a.ty.length);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=['jang','nong','tam','ju','hak','ye','ban','hyun'];
+const ICON={
+jang:'<path d="M18 74 52 40" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M44 22h30l8 10-8 10H44z" fill="#fff"/><rect x="46" y="18" width="12" height="28" rx="3" fill="#fff"/>',
+nong:'<path d="M50 84V46" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M50 50C50 30 34 22 18 24c0 18 14 28 32 26z" fill="#fff"/><path d="M50 58c2-18 16-24 32-22-2 16-14 24-32 22z" fill="#fff" opacity=".85"/><path d="M26 86h48" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+tam:'<path d="M10 80 38 32l14 22 10-14 28 40z" fill="#fff"/><path d="M38 32l-7 12 7-3 7 4z" fill="currentColor" opacity=".35"/><circle cx="74" cy="22" r="8" fill="#fff"/>',
+ju:'<circle cx="50" cy="50" r="32" fill="#fff"/><path d="M50 30l12 9-5 14H43l-5-14z" fill="currentColor" opacity=".55"/><path d="M50 18v12M78 42l-16-3M68 76l-11-23M32 76l11-23M22 42l16-3" stroke="currentColor" stroke-width="3" opacity=".55"/>',
+hak:'<path d="M50 30C40 22 24 20 12 22v52c12-2 28 0 38 8 10-8 26-10 38-8V22c-12-2-28 0-38 8z" fill="#fff"/><path d="M50 30v52" stroke="currentColor" stroke-width="3" opacity=".5"/>',
+ye:'<path d="M40 70V24l38-8v44" stroke="#fff" stroke-width="7" fill="none" stroke-linejoin="round"/><ellipse cx="30" cy="72" rx="13" ry="10" fill="#fff"/><ellipse cx="68" cy="62" rx="13" ry="10" fill="#fff"/>',
+ban:'<path d="M22 40h14l34-18v56L36 60H22z" fill="#fff"/><path d="M30 60l6 22h10l-4-22" fill="#fff"/><path d="M80 38c6 4 6 20 0 24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>',
+hyun:'<rect x="14" y="34" width="72" height="46" rx="8" fill="#fff"/><path d="M38 34v-8a5 5 0 0 1 5-5h14a5 5 0 0 1 5 5v8" stroke="#fff" stroke-width="6" fill="none"/><path d="M14 52h72" stroke="currentColor" stroke-width="4" opacity=".45"/><rect x="44" y="46" width="12" height="12" rx="2" fill="currentColor" opacity=".55"/>'};
+const T={
+jang:{n:'손끝 장인형',c:'#c2410c',l:'고장 난 건 일단 이분 손을 거쳐야 마음이 놓인다',s:['고장 난 물건을 보면 일단 뜯어본다','공구함 자리는 본인만 안다','설명서는 다 만들고 나서 읽는다'],sh:'우리 집 AS센터 사장님, 이제 동네로 출장 갑니다.',p:'hyun',m:['취미','배움'],sub:['봉사'],kw:['목공','공예','공방','가죽','도자기','수리','수작업','만들기','DIY','손끝']},
+nong:{n:'텃밭 농부형',c:'#2f8a3c',l:'뭐든 심어 놓으면 살려 내는 사람',s:['베란다 화분이 옆집보다 잘 자란다','일기 예보를 농사꾼처럼 본다','시장에 가면 모종 앞에서 멈춘다'],sh:'아버지 화분은 안 죽는다. 이제 밭 단위로 갑니다.',p:'ban',m:['취미','배움'],sub:['봉사','작은 일'],kw:['텃밭','농업','농장','원예','정원','화단','숲','식물','귀농','반찬']},
+tam:{n:'길 위의 탐험가형',c:'#0e7c86',l:'걸어야 생각이 정리되고, 가만있으면 몸이 근질근질',s:['엘리베이터보다 계단','처음 가는 길이 더 반갑다','등산화가 구두보다 많다'],sh:'내비보다 길 잘 아는 분, 둘레길 정복하러 출발합니다.',p:'hak',m:['생활체육','취미'],sub:['배움'],kw:['산행','등산','걷기','둘레길','트레킹','여행','관광','자전거','낚시','숲','동행','순찰']},
+ju:{n:'운동장 주장형',c:'#1f47c8',l:'공 하나면 처음 본 사람과도 친구가 된다',s:['공 소리가 나면 고개가 돌아간다','지는 건 싫어도 끝나면 막걸리 한 잔','동호회 단톡방이 제일 시끄럽다'],sh:'이번 주말에도 경기 있으십니다. 응원 오실 분 구합니다.',p:'ye',m:['생활체육'],sub:['봉사'],kw:['파크골프','게이트볼','탁구','배드민턴','테니스','족구','수영','헬스','골프','에어로빅','운동','체육','스쿼시','댄스']},
+hak:{n:'만년 학생형',c:'#6d3fc0',l:'궁금한 건 끝까지 찾아봐야 직성이 풀린다',s:['다큐 보다가 메모를 한다','새 스마트폰 기능은 먼저 써 본다','모르는 단어는 그냥 못 넘어간다'],sh:'저희 아버지, 다시 학교 다니십니다. 이번엔 자진해서.',p:'tam',m:['배움'],sub:['봉사'],kw:['역사','인문','외국어','영어','한문','고전','AI','챗GPT','제미나이','스마트폰','컴퓨터','인터넷','독서','북클럽','문학','세계사','강좌','재테크','부동산']},
+ye:{n:'풍류 예술가형',c:'#c0267a',l:'노래방에서 마이크를 내려놓지 않는 사람',s:['노래방 18번이 세 곡이 넘는다','사진 찍을 때 구도를 고집한다','옛날 노래 가사를 다 외운다'],sh:'아버지 데뷔 임박. 일단 노래교실부터.',p:'ju',m:['취미','배움'],sub:['봉사'],kw:['노래','하모니카','기타','악기','사진','서예','드로잉','미술','민화','수채화','해금','가야금','민요','낭독','음악','영화','난타','댄스']},
+ban:{n:'동네 반장형',c:'#b7791f',l:'모이자고 하면 정말 다 모이는 사람',s:['모임 날짜는 늘 이분이 잡는다','경조사 명단이 머릿속에 있다','처음 온 사람을 먼저 챙긴다'],sh:'단톡방 공지 담당, 이제 동네 단위로 확장합니다.',p:'nong',m:['봉사'],sub:['작은 일','생활체육'],kw:['봉사','자원봉사','자치','공익활동','지킴이','안내','동행','통학로','치안','공동체','행사']},
+hyun:{n:'아직 현역형',c:'#334155',l:'수십 년 쌓은 일솜씨가 아직 녹슬지 않았다',s:['은퇴했는데도 여전히 전화가 온다','일 얘기만 나오면 눈이 빛난다','놀아도 계획표가 있다'],sh:'명함은 내려놨어도 실력은 그대로. 섭외 문의 받습니다.',p:'jang',m:['작은 일'],sub:['봉사','배움'],kw:['노인일자리','일자리','역량활용','재취업','취업','이력서','강사','자격증','소득','공동체사업','컨설팅','매니저','인생설계']}};
+const RLAB={'여수':'전남 여수시','송파':'서울 송파구','강남':'서울 강남구','서초':'서울 서초구','수지':'용인 수지구'};
+const REG=[...new Set(ACTS.map(a=>a.rg))].sort((a,b)=>(Object.keys(RLAB).indexOf(a)+99)%99-(Object.keys(RLAB).indexOf(b)+99)%99);
+const o=(t,p)=>({t,p});
+const Q=[
+{q:'쉬는 날 아침, 눈 뜨면 제일 먼저 하고 싶은 건?',o:[o('밖에 나가 걷거나 몸 풀기',{tam:2,ju:1}),o('신문·뉴스·책 꼼꼼히 보기',{hak:2,hyun:1}),o('집에 손볼 데 없나 둘러보기',{jang:2,nong:1}),o('누구한테 전화해서 약속 잡기',{ban:2,ju:1}),o('음악 틀어 놓고 커피 한 잔',{ye:2,hak:1})]},
+{q:'새로운 걸 시작한다면, 누구랑?',o:[o('혼자, 내 속도로',{jang:1,tam:1,hak:1}),o('마음 맞는 두세 명이랑',{nong:1,ye:1,tam:1}),o('여럿이 북적북적',{ju:2,ye:1}),o('내가 사람들을 모아서',{ban:2,hyun:1})]},
+{q:'마음이 제일 편한 곳은?',o:[o('산·바다·둘레길',{tam:2,nong:1}),o('운동장·체육관',{ju:2}),o('작업실·공방·창고',{jang:2}),o('강의실·도서관·문화센터',{hak:2,ye:1}),o('밭·마당·화단',{nong:2,tam:1})]},
+{q:'앞으로의 시간, 가장 해 보고 싶은 건?',o:[o('못 배운 걸 배우기',{hak:3}),o('내 손으로 뭔가 만들기',{jang:2,ye:1}),o('뭔가 기르고 가꾸기',{nong:3}),o('건강하게 몸 쓰기',{tam:2,ju:1}),o('누군가에게 도움 되기',{ban:2,hyun:1}),o('아직은 벌이가 좀 있었으면',{hyun:3})],two:1},
+{q:'들으면 제일 기분 좋은 말은?',o:[o('"솜씨 좋으시네요"',{jang:2,nong:1}),o('"정정하시네요"',{ju:2,tam:1}),o('"역시 전문가시네요"',{hyun:2,hak:1}),o('"덕분에 다 모였네요"',{ban:2}),o('"멋있으세요"',{ye:2}),o('"어쩜 이렇게 잘 키우셨어요"',{nong:2})],two:1},
+{q:'TV 채널 돌리다 멈추게 되는 건?',o:[o('자연인·낚시 프로그램',{tam:2}),o('스포츠 중계',{ju:2}),o('역사·시사 다큐',{hak:2}),o('가요무대·노래 경연',{ye:2}),o('귀농·시골 이야기',{nong:2}),o('생활의 달인·집 고치기',{jang:2})],two:1},
+{q:'일할 때 "이건 ○○씨한테 물어봐" 소리 듣던 건?',h:'직장, 장사, 집안일 모두 괜찮아요',o:[o('기계·설비·고장 난 것',{jang:2,hyun:1}),o('숫자·서류·정리',{hyun:2,hak:1}),o('사람 챙기기·경조사·회식',{ban:2}),o('후배·아랫사람 가르치기',{hyun:2,ban:1}),o('현장 뛰기, 발로 하는 일',{tam:1,ju:1,hyun:1}),o('글·기획·발표',{ye:1,hak:1})],two:1},
+{q:'어릴 때 시간 가는 줄 몰랐던 건?',o:[o('공 차고 뛰어놀기',{ju:2}),o('산·바다 쏘다니기',{tam:2}),o('뭐 만들고 뜯어보기',{jang:2}),o('책·만화·라디오',{hak:2}),o('노래·그림·악기',{ye:2}),o('동네 아이들 몰고 다니기',{ban:2}),o('동물·식물 키우기',{nong:2})],two:1},
+{q:'"언젠가 해 봐야지" 하고 미뤄 둔 것에 가장 가까운 건?',o:[o('작은 텃밭 가꾸기',{nong:3}),o('목공·집수리 제대로 배우기',{jang:3}),o('둘레길·섬 다 가 보기',{tam:3}),o('동호회 들어가서 대회 나가기',{ju:3}),o('공부·자격증 따기',{hak:3}),o('악기·노래·사진 하나 제대로',{ye:3}),o('동네 일 맡아서 해 보기',{ban:3}),o('내 기술로 용돈 벌기',{hyun:3})],two:1},
+{q:'친구 모임에서 나는 어떤 사람?',o:[o('총무·회장 맡는 사람',{ban:3}),o('조용히 듣다가 한마디 하는 사람',{hak:1,jang:1}),o('분위기 띄우는 사람',{ye:2,ju:1}),o('일 생기면 해결하는 사람',{hyun:3}),o('"어디 가자" 끌고 나가는 사람',{tam:2,ju:1})]},
+{q:'어디 사세요?',h:'지금은 시험 지역만 준비돼 있어요',c:'rg',o:[...REG.map(r=>o(RLAB[r]||r)),o('다른 곳')],two:REG.length>2?1:0},
+{q:'어디까지 다닐 만하세요?',c:'dist',o:[o('걸어서 15분'),o('버스로 30분'),o('차로 30분'),o('1시간도 괜찮다')],two:1},
+{q:'한 달에 이 정도는 쓸 수 있다',c:'won',o:[o('무료만'),o('3만 원까지'),o('10만 원까지'),o('상관없다')],two:1},
+{q:'시간 되는 때를 모두 골라 주세요',c:'tm',multi:1,o:[o('평일 오전'),o('평일 오후'),o('평일 저녁'),o('주말')],two:1},
+{q:'요즘 몸 상태는?',c:'body',o:[o('운동은 뭐든 괜찮다'),o('가벼운 운동 정도'),o('오래 걷거나 서 있기는 힘들다')]}];
+const KIDQ=[3,8,9];
+let S;
+const VER='v1-2026-12-05';
+const GS=(typeof google!=='undefined'&&google.script&&google.script.run)?google.script.run:null;
+const REF=(r=>r==='__'+'REF__'?'':r)(document.documentElement.dataset.ref||'')||(()=>{try{return(new URLSearchParams(location.search).get('ref')||'').replace(/[^\w-]/g,'').slice(0,30)}catch(_){return''}})();
+const SAVE_URL=(u=>u.startsWith('__')?'':u)('__SAVE_URL__');
+function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
+const reset=()=>{const g=S&&S.g||'m';S={g,v:'start',i:0,a:[],tm:[],mode:'self',kid:null,fb:null,al:[],alOpen:null,alWho:null,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),saved:false,recs:[]}};
+reset();
+const app=document.getElementById('app'),prog=document.getElementById('prog');
+function setProg(n,tot,label){prog.hidden=n==null;if(n==null)return;document.getElementById('barI').style.width=(n/tot*100)+'%';document.getElementById('stepT').textContent=label}
+const CHAR=(()=>{try{return JSON.parse(document.getElementById('chars').textContent)}catch(_){return{}}})();
+const PAR=()=>S.g==='f'?'엄마':'아빠';
+const gw=s=>S.g==='f'?String(s).replace(/아버지/g,'어머니').replace(/아버님/g,'어머님').replace(/아빠/g,'엄마'):s;
+function badge(k,big){const ck=S.g==='f'&&CHAR[k+'_f']?k+'_f':k;if(CHAR[ck])return `<div class="${big?'embc':'chc'}" title="${T[k].n}">${CHAR[ck]}</div>`;return `<div class="${big?'emb':''}" style="background:${T[k].c};color:${T[k].c}"><svg viewBox="0 0 100 100" aria-hidden="true">${ICON[k]}</svg></div>`}
+function score(a){const s=Object.fromEntries(K.map(k=>[k,0]));for(let i=0;i<10;i++){const p=Q[i].o[a[i]].p;for(const k in p)s[k]+=p[k]}
+ const top=Math.max(...K.map(k=>s[k]));let c=K.filter(k=>s[k]===top),w;
+ if(c.length>1){const q9=Object.keys(Q[8].o[a[8]].p)[0];w=c.includes(q9)?q9:(Object.keys(Q[3].o[a[3]].p).find(k=>c.includes(k))||c[0])}else w=c[0];
+ const second=K.filter(k=>k!==w).sort((x,y)=>s[y]-s[x])[0];
+ return {w,s,second:s[second]>=.8*s[w]?second:null}}
+const BUD=[0,30000,100000,Infinity],TMS=['평일 오전','평일 오후','평일 저녁','주말'];
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const md=s=>+s.slice(5,7)+'/'+ +s.slice(8,10);
+const dd=(a,b)=>Math.round((Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10))-Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)))/864e5);
+function status(x){if(x.cyc==='상시')return{k:'always',t:'언제든 신청',sub:x.nx||''};
+ if(x.rs&&today<x.rs){const n=dd(today,x.rs);return{k:'soon',t:`${n}일 뒤 접수 시작`,sub:`${md(x.rs)}부터${x.re?' '+md(x.re)+'까지':''}${x.nx&&!x.re?' · '+x.nx:''}`}}
+ if(x.rs&&(!x.re||today<=x.re)){const n=x.re?dd(today,x.re):null;return{k:'open',t:'지금 신청 가능',sub:x.re?`${md(x.re)} 마감 (${n}일 남음)`:(x.nx||'')}}
+ if(x.re&&today>x.re)return{k:'past',t:'이번 모집 끝',sub:'다음 모집: '+(x.nx||'확인 필요')};
+ return{k:'later',t:x.cyc?x.cyc+' 모집':'모집 일정 확인 필요',sub:x.nx||''}}
+const SB={open:2,always:2,soon:2,later:0,past:-2};
+function recommend(r){const rg=REG[S.a[10]]||null;if(!rg)return{list:[],thin:false};const bud=BUD[S.a[12]],body=S.a[14],my=S.tm.map(i=>TMS[i]);
+ const all=ACTS.filter(x=>x.rg===rg).map(x=>{const why=[];let sc=0,fit=0;
+  if(x.ty.includes(r.w)){sc+=6;fit=2}else if(r.second&&x.ty.includes(r.second)){sc+=3;fit=1}
+  if(x.won!=null&&x.won>bud)return null;if(body>0&&x.lv==='상')return null;if(body===2&&x.lv==='중')sc-=2;
+  let tmok=null;if(x.tm&&my.length){tmok=my.filter(m=>x.tm.includes(m)||(m.startsWith('평일')&&/평일(?! 오| 저)/.test(x.tm)));if(!tmok.length)sc-=3}
+  const st=status(x);sc+=SB[st.k];
+  if(fit===2)why.push(T[r.w].n+'에 맞는 활동');else if(fit===1)why.push(T[r.second].n+' 기질에 맞는 활동');
+  if(x.won===0)why.push('무료');else if(x.won!=null)why.push(x.won>=10000?'월 약 '+(Math.round(x.won/1000)/10)+'만 원':'월 약 '+Math.round(x.won/1000)+'천 원');
+  if(tmok&&tmok.length)why.push(tmok[0]+' 가능');if(x.lv==='하')why.push('몸에 부담 적음');
+  return{x,sc,fit,st,why}}).filter(Boolean);
+ const seen=new Set(),good=all.filter(o=>o.fit>0).sort((p,q)=>q.sc-p.sc).filter(o=>{const g=o.x.org.slice(0,8);if(seen.has(g))return false;seen.add(g);return true});let list=good.slice(0,3);
+ if(!list.some(o=>o.st.k==='always')){const alt=good.find(o=>o.st.k==='always'&&!list.includes(o))||all.filter(o=>o.st.k==='always'&&!list.some(l=>l.x===o.x)).sort((p,q)=>q.sc-p.sc)[0];if(alt){alt.why.unshift('기다리는 동안 바로 할 수 있는 것');list=list.length>=3?[...list.slice(0,2),alt]:[...list,alt]}}
+ return{list,thin:good.filter(o=>o.fit===2).length<2}}
+function view(){const v=S.v;let h='';
+ if(v==='start'){setProg(null);h=`<div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
+ <h1>나는 어떤 유형일까?</h1><p>질문 15개, 3분이면 끝나요. 버튼만 누르시면 됩니다. 결과로 <b>8가지 유형</b> 중 하나와 <b>우리 동네에서 바로 해 볼 만한 활동</b>을 알려 드려요.</p>
+ <h3 style="margin-top:20px">누구의 유형을 찾을까요?</h3><div class="opts two gsel"><button class="opt ${S.g==='m'?'on':''}" data-g="m">아빠</button><button class="opt ${S.g==='f'?'on':''}" data-g="f">엄마</button></div>
+ <div class="startbtns"><button class="opt big" data-go="self">내 새로운 취미 찾아보기<small>질문 15개 · 3분</small></button><button class="opt" data-go="kid">부모님 유형 맞혀 보기<small>자녀용</small></button></div>
+ <p class="note">시험판입니다. ${REG.join('·')} 활동은 2026년 12월에 조사한 실제 정보이고, 신청 전 기관에 한 번 더 확인해 주세요.</p>`}
+ else if(v==='kid1'){setProg(1,5,'자녀 예측 1/5');h=`<h2>누구의 유형을 맞혀 볼까요?</h2><div class="opts two" id="par"><button class="opt ${S.kid.par==='아빠'?'on':''}" data-par="아빠">아빠</button><button class="opt ${S.kid.par==='엄마'?'on':''}" data-par="엄마">엄마</button></div>
+ <h3>부모님이 부르는 내 이름</h3><input type="text" id="kn" maxlength="10" placeholder="예: 현주" value="${esc(S.kid.name)}"><p class="muted" style="margin-top:8px">결과 화면에 "○○이의 예측"으로 나와요.</p><div class="row"><button class="btn" data-next="kid2">다음</button></div><button class="back" data-go="start">← 처음으로</button>`}
+ else if(v==='kid2'){setProg(2,5,'자녀 예측 2/5');h=`<h2>우리 ${esc(S.kid.par)}는 무슨 유형일까요?</h2><div class="opts two">${K.map(k=>`<button class="opt ${S.kid.t===k?'on':''}" data-kt="${k}">${T[k].n}<small>${esc(T[k].l)}</small></button>`).join('')}</div><button class="back" data-go="kid1">← 이전</button>`}
+ else if(v==='kidq'){const j=S.kid.qi,qi=KIDQ[j];setProg(3+j,5,'자녀 예측 '+(3+j)+'/5');h=`<p class="muted">${esc(S.kid.par)}는 이 질문에 뭐라고 답할까요?</p><h2>${esc(Q[qi].q)}</h2><div class="opts ${Q[qi].two?'two':''}">${Q[qi].o.map((x,n)=>`<button class="opt" data-kq="${n}">${esc(x.t)}</button>`).join('')}</div><button class="back" data-go="${j?'kidqb':'kid2'}">← 이전</button>`}
+ else if(v==='hand'){setProg(5,5,'예측 완료');h=`<h1>예측 완료!</h1><p>이제 이 화면을 <b>${esc(S.kid.par)}</b>께 건네 드리세요. ${esc(S.kid.par)}가 답을 마치면 누가 맞혔는지 바로 나와요.</p><div class="box kid"><b>${esc(S.kid.par)}께 보여 드릴 말</b><p style="margin:8px 0 0">${esc(S.kid.name||'자녀')}${S.kid.name?'(이)가':''} 보낸 질문 15개예요. 3분이면 끝나요. 버튼만 누르시면 됩니다.</p></div><div class="row"><button class="btn sun" data-go="q0">${esc(S.kid.par)} 시작하기</button></div><p class="note">정식판에서는 이 단계에서 카카오톡으로 링크를 보내고, 예측은 링크 안에 담겨 함께 전달돼요.</p>`}
+ else if(v==='q'){const i=S.i,q=Q[i];setProg(i,15,(i+1)+' / 15'+(i>=10?' · 거의 다 왔어요':''));
+  h=`<div class="fade"><h2>${esc(q.q)}</h2>${q.h?`<p class="muted" style="margin-top:-12px">${esc(q.h)}</p>`:''}<div class="opts ${q.two?'two':''}">${q.o.map((x,n)=>`<button class="opt ${q.multi&&S.tm.includes(n)?'on':''}" data-a="${n}" ${q.multi?`aria-pressed="${S.tm.includes(n)}"`:''}>${esc(x.t)}</button>`).join('')}</div>
+  ${q.multi?`<div class="row"><button class="btn" data-multi ${S.tm.length?'':'disabled style="opacity:.45"'}>다음</button></div>`:''}${i?'<button class="back" data-prev>← 이전 질문</button>':''}</div>`}
+ else if(v==='res'){setProg(null);h=result()}
+ app.innerHTML=h;window.scrollTo(0,0)}
+function result(){const r=score(S.a),t={...T[r.w],sh:gw(T[r.w].sh)},kid=S.kid,who=S.mode==='kid'?kid.par:'저';
+ let kidBox='';if(S.mode==='kid'){const hit=KIDQ.filter((qi,j)=>kid.a[j]===S.a[qi]).length,typeOk=kid.t===r.w;
+  kidBox=`<div class="box kid"><b>${esc(kid.name||'자녀')}의 예측 결과</b><p style="margin:6px 0">예측: ${T[kid.t].n} → 실제: <b>${t.n}</b> ${typeOk?'정답!':''}</p><div class="score">${typeOk?'유형 적중 + ':''}답 ${hit}/3</div><p class="muted" style="margin:8px 0 0">${hit===3&&typeOk?`${esc(kid.par)}를 정말 잘 아시네요.`:hit>=2?`꽤 잘 아시는 편이에요.`:`${esc(kid.par)}에게 몰랐던 면이 있었네요.`}</p></div>`}
+ const shareKid=S.mode==='kid'?`[우리 ${kid.par} 제2의 인생 유형]\n${t.n}! ${t.sh}\n나는 ${T[kid.t].n}일 줄 알았는데… 답 ${KIDQ.filter((qi,j)=>kid.a[j]===S.a[qi]).length}/3 맞힘.\n너네 부모님은 무슨 유형?`:`[나의 제2의 인생 유형]\n${t.n}! ${t.sh}\n3분 테스트, 당신은 무슨 유형?`;
+ const rgName=REG[S.a[10]]||'다른 지역';
+ const RC=recommend(r),recs=RC.list;const SC={open:'var(--coral)',always:'#2f8a3c',soon:'var(--blue)',later:'var(--soft)',past:'var(--soft)'};
+ const recHtml=!REG[S.a[10]]?`<div class="box"><p style="margin:0">아직 ${REG.join('·')}만 준비돼 있어요. 사는 곳이 열리면 가장 먼저 알려 드릴게요.</p></div>`:(RC.thin?`<p class="muted">${t.n}에 딱 맞는 활동은 ${rgName}에서 아직 조사 중이라 비슷한 것도 함께 보여 드려요.</p>`:'')+(recs.length?recs.map(({x,st,why},n)=>`<div class="act" style="border-left-color:${t.c}"><div class="stt" style="color:${SC[st.k]}">${esc(st.t)}${st.sub?`<span> · ${esc(st.sub)}</span>`:''}</div><b>${esc(x.nm)}</b><div class="org">${esc(x.org)}</div><p class="why">${why.map(esc).join(' · ')}</p><dl>${x.cost&&x.cost!=='미확인'?`<dt>비용</dt><dd>${esc(x.cost)}</dd>`:'<dt>비용</dt><dd>기관에 확인 필요</dd>'}${x.when&&x.when!=='미확인'?`<dt>일정</dt><dd>${esc(x.when)}</dd>`:''}${x.how&&x.how!=='미확인'?`<dt>신청</dt><dd>${esc(x.how)}</dd>`:''}${x.tel?`<dt>전화</dt><dd>${esc(x.tel)}</dd>`:''}${x.url?`<dt>링크</dt><dd><a href="${esc(x.url)}" target="_blank" rel="noopener">기관 페이지 열기</a></dd>`:''}</dl>${st.k==='open'||st.k==='always'?'':S.al.includes(n)?`<button class="btn sec alert done" disabled>알림 신청됨 · 모집 열리면 알려 드려요</button>`:S.alOpen===n?`<div class="alf"><label for="alt">연락받을 휴대폰 번호</label><input type="tel" id="alt" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" value="${esc(S.alTel||'')}"><div class="opts two" style="margin-top:10px"><button class="opt ${S.alWho==='본인'?'on':''}" data-alwho="본인">본인 번호</button><button class="opt ${S.alWho==='자녀'?'on':''}" data-alwho="자녀">자녀 번호</button></div><label class="cons"><input type="checkbox" id="alc" ${S.alOk?'checked':''}> 모집 알림을 보내는 데만 이 번호를 쓰는 것에 동의해요. 원하시면 언제든 지워 드려요.</label><p class="err" id="alerr">${esc(S.alErr||'')}</p><button class="btn" data-alsend="${n}">알림 신청하기</button></div>`:`<button class="btn sec alert" data-al="${n}">모집 열리면 알려 주세요</button>`}</div>`).join(''):`<div class="box"><p style="margin:0">조건에 맞는 활동을 아직 못 찾았어요. 예산이나 시간 조건을 넓히면 더 보여 드릴 수 있어요.</p></div>`)+(S.al.length?(GS||SAVE_URL?'<p class="muted">모집이 열리면 문자로 알려 드릴게요.</p>':'<p class="muted">시험판이라 실제 알림은 가지 않아요. 정식판에서는 문자로 보내 드려요.</p>'):'');
+ S.recs=recs;if(!S.saved){S.saved=true;const ON=i=>S.a[i]==null?'':Q[i].o[S.a[i]].t;send({type:'response',gender:PAR(),mode:S.mode==='kid'?'자녀':'본인',kidPar:kid?kid.par:'',kidName:kid?kid.name:'',kidType:kid&&kid.t?T[kid.t].n:'',kidHits:kid?KIDQ.filter((qi,j)=>kid.a[j]===S.a[qi]).length:'',result:t.n,second:r.second?T[r.second].n:'',scores:K.map(k=>T[k].n.split(' ').pop()+':'+r.s[k]).join(' '),region:ON(10),dist:ON(11),budget:ON(12),times:S.tm.map(i=>TMS[i]).join(', '),body:ON(14),answers:S.a.slice(0,10).map(x=>x+1).join('-'),recs:recs.map(o=>o.x.nm).join(' | ')})}
+ const go=S.mode==='kid'&&recs[0]?`<h3>${esc(kid.name||'자녀')}와 같이 가 보기</h3><div class="box kid"><p style="margin:0 0 6px">이번 달, 첫 방문은 같이 가요.</p><b style="font-size:20px">${esc(recs[0].x.nm)}</b><p class="muted" style="margin:6px 0 0">신청은 ${esc(kid.name||'자녀')}(이)가 대신 해 드릴 수 있어요${recs[0].x.tel?' · '+esc(recs[0].x.tel):''}</p></div>`:'';
+ return `<div class="fade"><div class="cert"><div class="inner"><div class="kicker">제2의 인생 유형 인증서</div>${badge(r.w,1)}<div class="tname" style="color:${t.c}">${t.n}</div><p class="tline">${esc(t.l)}</p>${r.second?`<div class="also">${T[r.second].n} 기질도 있어요</div>`:''}<ul>${t.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="decl">위 ${S.mode==='kid'?esc(kid.par)+'는':'사람은'} ${t.n}임을 인증합니다. 같이하면 좋은 유형: <b>${T[t.p].n}</b></p></div><div class="seal">사업핑<br>인증</div></div>
+ ${kidBox}
+ <h3>공유하기</h3><div class="sharetxt" id="shareT">${esc(shareKid)}</div><div class="row"><button class="btn sun" id="copyB">문구 복사하기</button></div>
+ <h3>${rgName}에서 해 볼 만한 활동</h3>${recHtml}${go}
+ <h3>결과가 ${who==='저'?'저와':esc(who)+'와'} 맞나요?</h3><div class="fb">${['맞다','반쯤','아니다'].map((x,n)=>`<button class="opt ${S.fb===n?'on':''}" data-fb="${n}">${x}</button>`).join('')}</div>${S.fb!=null?'<p class="muted" style="margin-top:10px">고맙습니다. 다음 버전에 꼭 반영할게요.</p>':''}
+ <div class="row"><button class="btn sec" data-go="start">처음부터 다시</button></div>
+ <p class="note">시험판입니다. 활동 정보와 모집 일정은 2026년 12월에 각 지역 기관을 조사한 것이며 일부는 추정이에요. 정식판에서는 카카오톡 공유 미리보기와 응답 저장(구글 시트)이 붙습니다.</p></div>`}
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go){const g=d.go;if(g==='start'){reset();}else if(g==='self'){S.mode='self';S.v='q';S.i=0;S.a=[];S.tm=[]}else if(g==='kid'){S.mode='kid';S.kid={par:PAR(),name:'',t:null,a:[],qi:0};S.v='kid1'}else if(g==='kid1'||g==='kid2')S.v=g;else if(g==='kidqb'){S.kid.qi--;S.v='kidq'}else if(g==='q0'){S.v='q';S.i=0;S.a=[];S.tm=[]}view();return}
+ if(d.g){S.g=d.g;view();return}
+ if(d.par){S.kid.par=d.par;S.g=d.par==='엄마'?'f':'m';S.kid.name=document.getElementById('kn').value;view();return}
+ if(d.next==='kid2'){S.kid.name=document.getElementById('kn').value.trim();S.v='kid2';view();return}
+ if(d.kt){S.kid.t=d.kt;S.kid.qi=0;S.v='kidq';view();return}
+ if(d.kq!=null){S.kid.a[S.kid.qi]=+d.kq;if(S.kid.qi<2)S.kid.qi++;else S.v='hand';view();return}
+ if(d.a!=null){const n=+d.a,q=Q[S.i];if(q.multi){S.tm=S.tm.includes(n)?S.tm.filter(x=>x!==n):[...S.tm,n];view();return}S.a[S.i]=n;if(S.i<14)S.i++;else S.v='res';view();return}
+ if('multi' in d){if(!S.tm.length)return;S.a[S.i]=0;if(S.i<14)S.i++;else S.v='res';view();return}
+ if('prev' in d){S.i--;view();return}
+ const keep=()=>{const a=document.getElementById('alt'),c=document.getElementById('alc');if(a)S.alTel=a.value;if(c)S.alOk=c.checked};
+ const stay=()=>{const y=window.scrollY;view();window.scrollTo(0,y)};
+ if(d.al!=null){S.alOpen=+d.al;S.alWho=S.alWho||(S.mode==='kid'?'자녀':'본인');S.alErr='';stay();return}
+ if(d.alwho){keep();S.alWho=d.alwho;stay();return}
+ if(d.alsend!=null){keep();const n=+d.alsend,num=(S.alTel||'').replace(/\D/g,'');
+  if(!/^01\d{8,9}$/.test(num)){S.alErr='휴대폰 번호를 다시 확인해 주세요.';stay();return}
+  if(!S.alOk){S.alErr='동의에 체크해 주세요.';stay();return}
+  const o=S.recs[n];send({type:'alert',phone:num,who:S.alWho,activity:o?o.x.nm:'',org:o?o.x.org:'',region:o?o.x.rg:'',status:o?o.st.t+(o.st.sub?' · '+o.st.sub:''):''});
+  S.al.push(n);S.alOpen=null;S.alErr='';stay();return}
+ if(d.fb!=null){S.fb=+d.fb;send({type:'feedback',fb:['맞다','반쯤','아니다'][S.fb]});try{localStorage.setItem('fb-'+Date.now(),JSON.stringify({a:S.a,fb:S.fb}))}catch(_){}view();return}
+ if(b.id==='copyB'){send({type:'share'});const txt=document.getElementById('shareT').textContent;Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{b.textContent='복사됐어요! 카톡에 붙여 넣으세요'},()=>{b.textContent='복사가 안 되면 위 글을 길게 눌러 복사하세요'})}
+});
+view();
+}
+</script>
+</body>
+</html>
