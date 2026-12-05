@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>인생 2교시 · 나도 몰랐던 내 취미</title>
-<meta name="description" content="질문 15개, 3분. 8가지 유형 중 부모님 유형과 우리 동네에서 바로 해 볼 취미·배움·봉사를 알려 드려요.">
+<meta name="description" content="우리 동네에 이렇게 놀 게 많았다니. 3분 테스트로 내 성향에 맞는 동네 취미·배움·봉사를 찾아 드려요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="인생 2교시">
 <meta property="og:title" content="인생 2교시 · 나도 몰랐던 내 취미 찾기">
-<meta property="og:description" content="질문 15개, 3분. 8가지 유형과 우리 동네에서 바로 해 볼 활동을 알려 드려요.">
+<meta property="og:description" content="우리 동네에 이렇게 놀 게 많았다니. 3분 테스트로 내 성향에 맞는 동네 취미·배움·봉사를 찾아 드려요.">
 <meta property="og:url" content="https://2ndlife-liard.vercel.app/">
 <meta property="og:image" content="https://2ndlife-liard.vercel.app/og/default.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--ink);font:19px/1.6 "Noto Sans KR",system-u
 .bar i{display:block;height:100%;background:var(--sun);border-radius:5px;transition:width .3s}
 .step{font-size:16px;opacity:.85;margin-top:6px}
 .main{padding:28px max(5vw,16px) 60px}
-h1{font:clamp(32px,8vw,46px)/1.12 "Black Han Sans",sans-serif;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h1{word-break:keep-all;font:clamp(32px,8vw,46px)/1.12 "Black Han Sans",sans-serif;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
 h2{font:clamp(26px,6.4vw,34px)/1.25 "Noto Sans KR",sans-serif;font-weight:900;margin:0 0 22px;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:21px;margin:34px 0 12px;font-weight:900}
 p{margin:0 0 14px}
@@ -239,12 +239,12 @@ function recommend(r){const rg=REG[S.a[10]]||null;if(!rg)return{list:[],thin:fal
  return{list,thin:good.filter(o=>o.fit===2).length<2}}
 function view(){const v=S.v;let h='';
  if(v==='start'){setProg(null);h=`<div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
- <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>놀 줄 아는 내가 따로 있어요</h1><p class="lead"><b>내 안의 숨은 재주, 찾아 드려요.</b> 성향에 맞는 우리 동네 취미·배움·봉사·작은 일을 구청·복지관·평생학습관처럼 가깝고 저렴한 곳의 실제 프로그램으로 골라 드려요.</p>
+ <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>우리 동네에 이렇게<br>놀 게 많았다니</h1><p class="lead"><b>내 안의 숨은 재주, 찾아 드려요.</b> 구청·복지관·평생학습관의 저렴한 취미·배움·봉사·작은 일 가운데 내 성향에 맞는 것만 쏙쏙 뽑아 드려요.</p>
  <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">주인공을 골라 주세요</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
- <button class="go" data-go="self">내 새로운 취미 찾아보기<small>질문 15개 · 3분 · 버튼만 누르면 끝</small></button></section>
- <ol class="steps" aria-label="이렇게 진행돼요"><li><b>질문 15개에 답하기</b><span>버튼만 누르면 돼요. 3분이면 끝나요.</span></li><li><b>8가지 유형 중 내 유형 확인</b><span>결과 카드는 가족 단톡방에 바로 나눌 수 있어요.</span></li><li><b>우리 동네 활동 추천</b><span>비용·요일·모집 일정까지 보여 드리고, 모집이 닫혀 있으면 열릴 때 알려 드려요.</span></li></ol>
+ <button class="go" data-go="self">내 새로운 취미 찾아보기<small>질문 15개 · 3분</small></button></section>
+ <ol class="steps" aria-label="이렇게 진행돼요"><li><b>질문 15개에 답하기</b><span>오래 고민 말고 버튼만 누르면 돼요.</span></li><li><b>8가지 유형 중 내 유형 확인</b><span>결과 카드는 가족 단톡방에 바로 나눌 수 있어요.</span></li><li><b>우리 동네 활동 추천</b><span>비용·요일·모집 일정까지 보여 드리고, 모집이 닫혀 있으면 열릴 때 알려 드려요.</span></li></ol>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님이 어떤 유형일지 예측한 뒤 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 결과에 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
- <section class="about"><h3>왜 만들었나요?</h3><p>동네에는 싸고 좋은 프로그램이 많은데, 어디서 언제 모집하는지 몰라서 놓치는 경우가 많아요. 기관마다 흩어진 정보를 모아, 성향에 맞는 것만 골라 드려요.</p><p class="tags"><span>회원가입 없음</span><span>무료</span><span>3분</span></p></section>
+ <section class="about"><h3>왜 만들었나요?</h3><p>동네에는 싸고 좋은 프로그램이 많은데, 어디서 언제 모집하는지 몰라서 놓치는 경우가 많아요. 그래서 기관마다 흩어진 정보를 한곳에 모았어요.</p><p class="tags"><span>회원가입 없음</span><span>무료</span><span>광고 없음</span></p></section>
  <p class="note">시험판입니다. ${REGSUM} 활동은 2026년 12월에 조사한 실제 정보이고, 신청 전 기관에 한 번 더 확인해 주세요.</p>`}
  else if(v==='kid1'){setProg(1,5,'자녀 예측 1/5');h=`<h2>누구의 유형을 맞혀 볼까요?</h2><div class="opts two" id="par"><button class="opt ${S.kid.par==='아빠'?'on':''}" data-par="아빠">아빠</button><button class="opt ${S.kid.par==='엄마'?'on':''}" data-par="엄마">엄마</button></div>
  <h3>부모님이 부르는 내 이름</h3><input type="text" id="kn" maxlength="10" placeholder="예: 현주" value="${esc(S.kid.name)}"><p class="muted" style="margin-top:8px">결과 화면에 "○○이의 예측"으로 나와요.</p><div class="row"><button class="btn" data-next="kid2">다음</button></div><button class="back" data-go="start">← 처음으로</button>`}
