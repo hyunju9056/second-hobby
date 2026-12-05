@@ -29,7 +29,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:19px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
 .top{background:var(--band);color:#fff;padding:20px max(5vw,16px) 22px}
 .top .in,.main{max-width:640px;margin:0 auto}
-.brand{font:24px/1.1 "Black Han Sans",sans-serif;letter-spacing:-.01em;text-align:center}
+.brand{font:32px/1.1 "Black Han Sans",sans-serif;letter-spacing:-.01em;text-align:center}
 .brand small{display:block;font:500 14px/1.2 "Noto Sans KR",sans-serif;opacity:.85;margin-top:6px;letter-spacing:0}
 .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.22);margin-top:14px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sun);border-radius:5px;transition:width .3s}
@@ -60,9 +60,11 @@ p{margin:0 0 14px}
 .tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--ink)}
 .pinfo{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55;color:var(--soft)}
 .support{margin-top:30px;background:var(--card);border-radius:16px;padding:18px 18px 16px;text-align:center}.support b{font-size:18px}.support p{margin:6px 0 14px;font-size:15px;color:var(--soft)}.support .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:auto;min-height:50px;padding:12px 24px;font-size:17px}
+.oneline{margin:16px 0 0;font-size:15px;line-height:1.55;color:var(--soft);text-align:center}
+.landing{text-align:center}.landing .go{align-items:center;text-align:center}.landing .note{text-align:center}
 .selfbox{margin-top:22px}
-.glab{font-weight:800;margin:0 0 8px;font-size:19px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--blue);border-radius:16px;overflow:hidden;max-width:360px}
+.glab{font-weight:800;margin:0 0 8px;font-size:19px;text-align:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--blue);border-radius:16px;overflow:hidden;max-width:360px;margin:0 auto}
 .seg button{appearance:none;border:0;background:transparent;color:var(--blue);font:800 21px/1 "Noto Sans KR",sans-serif;min-height:58px;cursor:pointer}
 .seg button.on{background:var(--blue);color:light-dark(#fff,#0d1736)}
 .seg button:focus-visible,.go:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -240,13 +242,13 @@ function recommend(r){const rg=REG[S.a[10]]||null;if(!rg)return{list:[],thin:fal
  if(!list.some(o=>o.st.k==='always')){const alt=good.find(o=>o.st.k==='always'&&!list.includes(o))||all.filter(o=>o.st.k==='always'&&!list.some(l=>l.x===o.x)).sort((p,q)=>q.sc-p.sc)[0];if(alt){alt.why.unshift('기다리는 동안 바로 할 수 있는 것');list=list.length>=3?[...list.slice(0,2),alt]:[...list,alt]}}
  return{list,thin:good.filter(o=>o.fit===2).length<2}}
 function view(){const v=S.v;let h='';
- if(v==='start'){setProg(null);h=`<div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
- <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>우리 동네 놀거리 찾기</h1><p class="lead">그동안 몰라서 놓쳤던 근처의 취미·배움·봉사·작은 일 중 내 성향에 맞는 것만 쏙쏙 뽑아서 알려 드려요.</p>
+ if(v==='start'){setProg(null);h=`<div class="landing"><div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
+ <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>우리 동네 놀거리 찾기</h1><p class="lead">그동안 몰라서 놓쳤던 근처의 취미·배움·봉사 등 내 성향에 맞는 것만 쏙쏙 뽑아서 알려 드려요.</p>
  <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">주인공을 골라 주세요</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
  <button class="go" data-go="self">내 새로운 취미 찾아보기<small>질문 15개 · 3분</small></button></section>
- <ol class="steps" aria-label="이렇게 진행돼요"><li><b>질문 15개에 답하기</b><span>오래 고민 말고 버튼만 누르면 돼요.</span></li><li><b>8가지 유형 중 내 유형 확인</b><span>결과 카드는 가족 단톡방에 바로 나눌 수 있어요.</span></li><li><b>우리 동네 활동 추천</b><span>비용·요일·모집 일정까지 보여 드리고, 모집이 닫혀 있으면 열릴 때 알려 드려요.</span></li></ol>
+ <p class="oneline">결과로 <b>내 유형</b>과 <b>동네 활동</b>을 알려 드리고, 모집이 닫혀 있으면 <b>열릴 때 알림</b>까지 드려요.</p>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님이 어떤 유형일지 예측한 뒤 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 결과에 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
- <p class="note">시험판입니다. 활동 정보 최신 업데이트 2026.12.05 · 신청 전 기관에 한 번 더 확인해 주세요.</p>`}
+ <p class="note">시험판입니다. 활동 정보 최신 업데이트 2026.12.05 · 신청 전 기관에 한 번 더 확인해 주세요.</p></div>`}
  else if(v==='kid1'){setProg(1,5,'자녀 예측 1/5');h=`<h2>누구의 유형을 맞혀 볼까요?</h2><div class="opts two" id="par"><button class="opt ${S.kid.par==='아빠'?'on':''}" data-par="아빠">아빠</button><button class="opt ${S.kid.par==='엄마'?'on':''}" data-par="엄마">엄마</button></div>
  <h3>부모님이 부르는 내 이름</h3><input type="text" id="kn" maxlength="10" placeholder="예: 현주" value="${esc(S.kid.name)}"><p class="muted" style="margin-top:8px">결과 화면에 "○○이의 예측"으로 나와요.</p><div class="row"><button class="btn" data-next="kid2">다음</button></div><button class="back" data-go="start">← 처음으로</button>`}
  else if(v==='kid2'){setProg(2,5,'자녀 예측 2/5');h=`<h2>우리 ${esc(S.kid.par)}는 무슨 유형일까요?</h2><div class="opts two">${K.map(k=>`<button class="opt ${S.kid.t===k?'on':''}" data-kt="${k}">${T[k].n}<small>${esc(T[k].l)}</small></button>`).join('')}</div><button class="back" data-go="kid1">← 이전</button>`}
