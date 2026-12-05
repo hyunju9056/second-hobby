@@ -245,7 +245,7 @@ function view(){const v=S.v;let h='';
  if(v==='start'){setProg(null);h=`<div class="landing"><div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
  <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>우리 동네 놀거리 찾기</h1><p class="lead">그동안 몰라서 놓쳤던 근처의 취미·배움·봉사 등 내 성향에 맞는 것만 쏙쏙 뽑아서 알려 드려요.</p>
  <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">주인공을 골라 주세요</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
- <button class="go" data-go="self">내 새로운 취미 찾아보기<small>질문 15개 · 3분</small></button></section>
+ <button class="go" data-go="self">나한테 맞는 놀거리 찾기<small>질문 15개 · 3분 · 가족이랑 공유하기</small></button></section>
  <p class="oneline">결과로 <b>내 유형</b>과 <b>동네 활동</b>을 알려 드리고, 모집이 닫혀 있으면 <b>열릴 때 알림</b>까지 드려요.</p>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님이 어떤 유형일지 예측한 뒤 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 결과에 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
  <p class="note">시험판입니다. 활동 정보 최신 업데이트 __UPDATED__ · 신청 전 기관에 한 번 더 확인해 주세요.</p></div>`}
