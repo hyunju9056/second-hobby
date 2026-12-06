@@ -19,10 +19,10 @@
 /* VOICE everyday and warm, a little playful; big and calm for readers in their 60s-70s
    IDEA a school award certificate (상장) the family passes around the group chat
    PICTURE the certificate with the type's emblem drawn large; in the survey, one question card with giant buttons
-   COLOUR (12/6 C1) white ground, navy #1d2b53 dominant, gold #c9a227 support, beige #f4f1ea cards; coral kept for status only
+   COLOUR (12/6 현주) ivory #FAF7F0 ground, deep navy #1d2b53 main/CTA/headings, charcoal navy #354052 body, muted gold #C5A15A accents (text #9C7A35 for contrast), soft teal #668581 categories/reasons, warm beige #EAE5DA cards, light navy #E3E7F0 selected
    TYPE Black Han Sans for type names and titles + Noto Sans KR at 19px for everything else
    LAYOUT one column up to 640px; cobalt band at top carries title and progress; phone is the main target */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1736);--ink:light-dark(#121a33,#eef2ff);--soft:light-dark(#5a6382,#aab4d6);--blue:light-dark(#1d2b53,#a9b8e6);--band:light-dark(#1d2b53,#121a36);--sun:#c9a227;--gold:light-dark(#a07d1c,#e0c165);--soft2:light-dark(#e8ecf6,#22305c);--coral:light-dark(#e8432f,#ff7a68);--card:light-dark(#f4f1ea,#17234d);--line:light-dark(#d5dcf3,#2c3a70);--cert:light-dark(#fffdf6,#121d44)}
+:root{color-scheme:light dark;--bg:light-dark(#FAF7F0,#0d1736);--ink:light-dark(#354052,#eef2ff);--head:light-dark(#1d2b53,#eef2ff);--teal:light-dark(#668581,#9fc2bd);--soft:light-dark(#5a6382,#aab4d6);--blue:light-dark(#1d2b53,#a9b8e6);--band:light-dark(#1d2b53,#121a36);--sun:#C5A15A;--gold:light-dark(#9C7A35,#e0c165);--soft2:light-dark(#E3E7F0,#22305c);--coral:light-dark(#e8432f,#ff7a68);--card:light-dark(#EAE5DA,#17234d);--line:light-dark(#ddd6c8,#2c3a70);--cert:light-dark(#fffdf6,#121d44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -35,6 +35,7 @@ body{background:var(--bg);color:var(--ink);font:19px/1.6 "Noto Sans KR",system-u
 .bar i{display:block;height:100%;background:var(--sun);border-radius:5px;transition:width .3s}
 .step{font-size:16px;opacity:.85;margin-top:6px}
 .main{padding:28px max(5vw,16px) 60px}
+h1,h2,h3{color:var(--head)}
 h1{word-break:keep-all;font:clamp(32px,8vw,46px)/1.12 "Black Han Sans",sans-serif;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
 h2{font:clamp(26px,6.4vw,34px)/1.25 "Noto Sans KR",sans-serif;font-weight:900;margin:0 0 22px;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:21px;margin:34px 0 12px;font-weight:900}
@@ -113,7 +114,7 @@ input[type=text]{font:20px "Noto Sans KR",sans-serif;padding:16px 18px;border-ra
 .chip{font-size:15px;padding:3px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .stt{font-weight:900;font-size:17px;margin-bottom:4px}
 .stt span{font-weight:500;color:var(--soft)}
-.why{font-size:16px;margin:0 0 10px;color:var(--ink);background:var(--bg);border-radius:10px;padding:6px 10px;display:inline-block}
+.why{font-size:16px;margin:0 0 10px;color:var(--teal);background:light-dark(#eef3f2,#1c3a3a);border-radius:10px;padding:6px 10px;display:inline-block}
 .alert{margin-top:12px;min-height:54px;font-size:18px;padding:14px}
 .alert.done{border-color:#2f8a3c;color:#2f8a3c}
 .alf{margin-top:14px;background:var(--bg);border-radius:14px;padding:16px}
