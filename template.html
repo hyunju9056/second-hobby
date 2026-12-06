@@ -19,10 +19,10 @@
 /* VOICE everyday and warm, a little playful; big and calm for readers in their 60s-70s
    IDEA a school award certificate (상장) the family passes around the group chat
    PICTURE the certificate with the type's emblem drawn large; in the survey, one question card with giant buttons
-   COLOUR white ground, cobalt #1f47c8 dominant, sunflower #ffc83d support, coral #ff5b47 accent; night ink #0d1736
+   COLOUR (12/6 C1) white ground, navy #1d2b53 dominant, gold #c9a227 support, beige #f4f1ea cards; coral kept for status only
    TYPE Black Han Sans for type names and titles + Noto Sans KR at 19px for everything else
    LAYOUT one column up to 640px; cobalt band at top carries title and progress; phone is the main target */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1736);--ink:light-dark(#121a33,#eef2ff);--soft:light-dark(#5a6382,#aab4d6);--blue:light-dark(#1f47c8,#7d9bff);--band:light-dark(#1f47c8,#16245a);--sun:#ffc83d;--coral:light-dark(#e8432f,#ff7a68);--card:light-dark(#f3f6ff,#17234d);--line:light-dark(#d5dcf3,#2c3a70);--cert:light-dark(#fffdf6,#121d44)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1736);--ink:light-dark(#121a33,#eef2ff);--soft:light-dark(#5a6382,#aab4d6);--blue:light-dark(#1d2b53,#a9b8e6);--band:light-dark(#1d2b53,#121a36);--sun:#c9a227;--gold:light-dark(#a07d1c,#e0c165);--soft2:light-dark(#e8ecf6,#22305c);--coral:light-dark(#e8432f,#ff7a68);--card:light-dark(#f4f1ea,#17234d);--line:light-dark(#d5dcf3,#2c3a70);--cert:light-dark(#fffdf6,#121d44)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -51,7 +51,7 @@ p{margin:0 0 14px}
 .lead{font-size:17px;line-height:1.6}
 .opt.ghost{background:transparent;border-style:dashed;text-align:center}
 .btn.kakao{background:#fee500;color:#191600;margin-bottom:10px}
-.eyebrow{margin:0 0 6px;font-weight:800;color:var(--blue);font-size:18px}
+.eyebrow{margin:0 0 6px;font-weight:800;color:var(--gold);font-size:18px}
 .steps{list-style:none;counter-reset:s;margin:22px 0 0;padding:0;display:grid;gap:10px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:26px 1fr;column-gap:10px;align-items:start}
 .steps li::before{content:counter(s);grid-row:span 2;width:26px;height:26px;border-radius:50%;background:var(--sun);color:#121a33;font:800 14px/26px "Noto Sans KR",sans-serif;text-align:center}
@@ -61,15 +61,15 @@ p{margin:0 0 14px}
 .pinfo{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55;color:var(--soft)}
 .support{margin-top:30px;background:var(--card);border-radius:16px;padding:18px 18px 16px;text-align:center}.support b{font-size:18px}.support p{margin:6px 0 14px;font-size:15px;color:var(--soft)}.support .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:auto;min-height:50px;padding:12px 24px;font-size:17px}
 .oneline{margin:16px 0 0;font-size:15px;line-height:1.55;color:var(--soft);text-align:center}
-.landing{text-align:center}.landing .go{align-items:center;text-align:center}.landing .note{text-align:center}
+.landing{text-align:center}.landing .go{flex-direction:row;align-items:center;justify-content:space-between;text-align:left;gap:12px}.go .tx{display:flex;flex-direction:column;align-items:flex-start}.landing .go small{font-size:15px;white-space:nowrap}.go .ar{flex:none;width:52px;height:52px;border-radius:50%;background:light-dark(#fff,#0d1736);color:var(--blue);display:grid;place-items:center;font-size:30px;font-weight:900}.landing .note{text-align:center}
 .selfbox{margin-top:22px}
 .glab{font-weight:800;margin:0 0 8px;font-size:19px;text-align:center}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--blue);border-radius:16px;overflow:hidden;max-width:360px;margin:0 auto}
 .seg button{appearance:none;border:0;background:transparent;color:var(--blue);font:800 21px/1 "Noto Sans KR",sans-serif;min-height:58px;cursor:pointer}
-.seg button.on{background:var(--blue);color:light-dark(#fff,#0d1736)}
+.seg button.on{background:var(--soft2);color:var(--blue)}.seg button.on::before{content:"✓ "}
 .seg button:focus-visible,.go:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.go{appearance:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;margin-top:14px;border:0;border-radius:22px;background:var(--blue);color:light-dark(#fff,#0d1736);font:900 clamp(27px,7.4vw,36px)/1.2 "Noto Sans KR",sans-serif;text-align:left;padding:26px 26px 24px;min-height:132px;cursor:pointer;box-shadow:0 8px 0 light-dark(#14318f,#4d6bd6)}
-.go:active{transform:translateY(4px);box-shadow:0 4px 0 light-dark(#14318f,#4d6bd6)}
+.go{appearance:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:100%;margin-top:14px;border:0;border-radius:22px;background:var(--blue);color:light-dark(#fff,#0d1736);font:900 clamp(27px,7.4vw,36px)/1.2 "Noto Sans KR",sans-serif;text-align:left;padding:26px 26px 24px;min-height:132px;cursor:pointer;box-shadow:0 8px 0 light-dark(#0d1530,#5d6fa8)}
+.go:active{transform:translateY(4px);box-shadow:0 4px 0 light-dark(#0d1530,#5d6fa8)}
 .go small{font:600 17px/1.3 "Noto Sans KR",sans-serif;opacity:.88;margin-top:10px}
 .kidbox{margin-top:30px;background:var(--card);border-radius:16px;padding:16px 18px 16px;border-top:4px solid var(--sun)}
 .kidbox .kk{margin:0 0 2px;font-size:13px;font-weight:800;color:var(--soft);letter-spacing:.04em}
@@ -246,7 +246,7 @@ function view(){const v=S.v;let h='';
  if(v==='start'){setProg(null);h=`<div class="landing"><div class="startpic">${K.slice(0,8).map(k=>badge(k).replace('<div','<div title="'+T[k].n+'"')).join('')}</div>
  <p class="eyebrow">리모컨만 돌리다 하루가 간다면?</p><h1>우리 동네 놀거리 찾기</h1><p class="lead">그동안 몰라서 놓쳤던 근처의 취미·배움·봉사 등 내 성향에 맞는 것만 쏙쏙 뽑아서 알려 드려요.</p>
  <section class="selfbox" aria-label="내 유형 찾기"><p class="glab" id="glab">주인공을 골라 주세요</p><div class="seg" role="radiogroup" aria-labelledby="glab"><button class="${S.g==='m'?'on':''}" role="radio" aria-checked="${S.g==='m'}" data-g="m">아빠</button><button class="${S.g==='f'?'on':''}" role="radio" aria-checked="${S.g==='f'}" data-g="f">엄마</button></div>
- <button class="go" data-go="self">나한테 맞는 놀거리 찾기<small>질문 15개 · 3분 · 가족이랑 공유하기</small></button></section>
+ <button class="go" data-go="self"><span class="tx"><span>나한테 맞는 놀거리<br>찾기 시작!</span><small>질문 15개 · 3분 · 가족이랑 공유하기</small></span><span class="ar" aria-hidden="true">→</span></button></section>
  <p class="oneline">결과로 <b>내 유형</b>과 <b>동네 활동</b>을 알려 드리고, 모집이 닫혀 있으면 <b>열릴 때 알림</b>까지 드려요.</p>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님 유형을 예측하고 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
  <p class="note">현재 시험판입니다<br>데이터 업데이트 __UPDATED__<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
