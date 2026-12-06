@@ -17,3 +17,10 @@
 python3 build.py
 ```
 를 돌리면 `index.html`이 새로 만들어지고, 커밋·푸시하면 GitHub Pages에 반영됩니다.
+
+## 공공데이터 자동 수집 (매주 금요일 15:00)
+- `.github/workflows/public-data.yml` 이 `scripts/collect_public.py` 를 돌립니다.
+- 공공데이터포털의 **전국평생학습강좌표준데이터**와 **1365 자원봉사 봉사참여정보**를 받아, 조사된 지역(`activities/*.xlsx`의 '지역')에 해당하는 것만 `activities/auto-lifelong.xlsx`, `activities/auto-volunteer.xlsx` 로 저장합니다. 사람이 조사한 줄과 이름이 겹치는 것은 뺍니다. 지역당 강좌 20개·봉사 8개까지.
+- `auto-*.xlsx` 는 매주 새로 덮어쓰므로 손으로 고치지 않습니다. 고칠 내용은 지역 xlsx에 직접 넣으면 자동 줄에서 빠집니다.
+- 인증키: 저장소 Settings > Secrets and variables > Actions > `DATA_GO_KR_KEY`.
+- `scripts/cache-1365-gugun.json`: 1365 시·군·구 코드가 어느 지역인지 기억해 두는 파일.
