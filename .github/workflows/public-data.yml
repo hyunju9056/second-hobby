@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git add activities/auto-*.xlsx scripts/cache-1365-gugun.json index.html activities-tagged.json t || true
+          git add -A -- activities scripts index.html activities-tagged.json t
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git commit -m "데이터: 공공데이터 자동 수집 ($(TZ=Asia/Seoul date +%Y-%m-%d))"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done

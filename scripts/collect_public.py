@@ -155,10 +155,19 @@ def parse(txt, status):
         if isinstance(items, dict): items = items.get('item') or []
         if isinstance(items, dict): items = [items]
         return items, int(b.get('totalCount') or 0)
+    t = re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]', '', t)
     try:
         root = ET.fromstring(t)
     except ET.ParseError:
-        raise ApiError(f'HTTP {status}, 알 수 없는 응답: {t[:300]}')
+        # 글 속 & 같은 문자 때문에 XML이 깨진 경우: 고쳐서 다시, 그래도 안 되면 항목만 골라 읽음
+        try:
+            root = ET.fromstring(re.sub(r'&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)', '&amp;', t))
+        except ET.ParseError:
+            if '<item>' not in t and '<response>' not in t:
+                raise ApiError(f'HTTP {status}, 알 수 없는 응답: {t[:300]}')
+            items = [dict(re.findall(r'<(\w+)>(.*?)</\1>', x, flags=re.S)) for x in re.findall(r'<item>(.*?)</item>', t, flags=re.S)]
+            tc = re.search(r'<totalCount>(\d+)</totalCount>', t)
+            return items, int(tc.group(1)) if tc else 0
     # 게이트웨이 오류 (키 미등록 등)
     auth = root.findtext('.//returnAuthMsg') or ''
     if auth and auth != 'NORMAL SERVICE.' and root.findtext('.//returnReasonCode') not in (None, '00'):
@@ -321,7 +330,11 @@ def collect_volunteer(regions, seen):
         if not code: continue
         page, got = 1, 0
         while page <= MAX_PAGES_PER_SIDO:
-            its, tc = call(f'{VOL_URL}/getVltrAreaList', {'schSido': code, 'pageNo': page, 'numOfRows': 100}, 'volunteer')
+            try:
+                its, tc = call(f'{VOL_URL}/getVltrAreaList', {'schSido': code, 'pageNo': page, 'numOfRows': 100}, 'volunteer')
+            except ApiError as e:
+                if 'KEY' in str(e).upper() or page == 1: raise
+                log(f'   {pv} {page}쪽 건너뜀: {str(e)[:120]}'); page += 1; got += 100; continue
             if page == 1: log(f'  1365 {pv}: 전체 {tc}개')
             items += its; got += len(its)
             if not its or got >= tc: break
