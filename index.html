@@ -196,7 +196,7 @@ const GS=(typeof google!=='undefined'&&google.script&&google.script.run)?google.
 const REF=(r=>r==='__'+'REF__'?'':r)(document.documentElement.dataset.ref||'')||(()=>{try{return(new URLSearchParams(location.search).get('ref')||'').replace(/[^\w-]/g,'').slice(0,30)}catch(_){return''}})();
 const SITE='https://2ndlife-liard.vercel.app/';
 const KAKAO_KEY=(k=>k.startsWith('__')?'':k)('924e3bb32af9a7d5536c526400284c7e');
-const SUPPORT_URL=(u=>u.startsWith('__')?'':u)('https://qr.kakaopay.com/Ej8AT2JDu');
+const SUPPORT_URL=(u=>u.startsWith('__')?'':u)('__SUPPORT__');
 const TODAY=(d=>d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'))(new Date());
 const SAVE_URL=(u=>u.startsWith('__')?'':u)('https://script.google.com/macros/s/AKfycbzzOQNg-JPmo9gYM_G62s7RmykN6vb2vO_B37KPxq6Oeosm9tROKsfG1-4FeIAR4VUp/exec');
 function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
