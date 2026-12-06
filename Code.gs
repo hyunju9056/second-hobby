@@ -8,9 +8,10 @@ const TABS = {
              '결과 유형', '기질(2등 유형)', '유형별 점수', '사는 곳', '이동 거리', '월 예산', '가능한 때', '몸 상태', '1~10번 답', '추천 활동', '아빠/엄마'],
   feedback: ['시각', '응답ID', '설문버전', '유입경로', '결과가 맞나요'],
   share:    ['시각', '응답ID', '설문버전', '유입경로', '공유 문구 복사'],
+  opinion:  ['시각', '응답ID', '설문버전', '유입경로', '의견 종류', '의견', '결과 유형', '사는 곳', '아빠/엄마'],
   alert:    ['시각', '응답ID', '설문버전', '유입경로', '휴대폰 번호', '누구 번호', '활동', '기관', '지역', '신청 당시 모집 상태', '알림 보냄(직접 체크)']
 };
-const TAB_NAMES = { response: '응답', feedback: '결과 반응', share: '공유', alert: '알림 신청' };
+const TAB_NAMES = { response: '응답', feedback: '결과 반응', share: '공유', alert: '알림 신청', opinion: '의견' };
 
 function doPost(e) {
   try {
@@ -59,6 +60,8 @@ function saveRow(d) {
               d.region, d.dist, d.budget, d.times, d.body, d.answers, d.recs, d.gender];
     } else if (d.type === 'feedback') {
       rest = [d.fb];
+    } else if (d.type === 'opinion') {
+      rest = [d.kind, d.text, d.result, d.region, d.gender];
     } else if (d.type === 'share') {
       rest = ['예'];
     } else if (d.type === 'alert') {

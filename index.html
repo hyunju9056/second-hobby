@@ -77,6 +77,7 @@ p{margin:0 0 14px}
 .kidbox h3{margin:0 0 6px;font-size:18px}
 .kidbox p{margin:0 0 12px;font-size:13px;letter-spacing:-.02em;line-height:1.55;color:var(--soft)}
 .kidbox .btn{min-height:46px;font-size:16px;padding:12px 16px;border-radius:12px}
+.opcard{background:var(--card);border-radius:18px;padding:20px 18px;margin-top:28px}.opcard h3{margin-top:0}.opcard>p{margin:0 0 4px}.opcard .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.opcard .chips button{appearance:none;border:1.5px solid var(--line);background:light-dark(#fff,#0d1736);border-radius:999px;padding:8px 14px;font:500 15px "Noto Sans KR",sans-serif;color:var(--ink);cursor:pointer}.opcard .chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}.opcard textarea{width:100%;box-sizing:border-box;min-height:84px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:400 17px "Noto Sans KR",sans-serif;background:light-dark(#fff,#0d1736);color:var(--ink);margin-top:12px;resize:vertical}.opcard .btn{margin-top:10px}.opcard .btn:disabled{opacity:.45;cursor:default}
 .btn{appearance:none;border:0;background:var(--blue);color:#fff;font:700 21px/1 "Noto Sans KR",sans-serif;padding:20px 26px;border-radius:16px;min-height:64px;cursor:pointer;width:100%}
 .btn.sec{background:transparent;color:var(--blue);border:2px solid var(--blue)}
 .btn.sun{background:var(--sun);color:#121a33}
@@ -202,7 +203,7 @@ const SUPPORT_URL=(u=>u.startsWith('__')?'':u)('__SUPPORT__');
 const TODAY=(d=>d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'))(new Date());
 const SAVE_URL=(u=>u.startsWith('__')?'':u)('https://script.google.com/macros/s/AKfycbzzOQNg-JPmo9gYM_G62s7RmykN6vb2vO_B37KPxq6Oeosm9tROKsfG1-4FeIAR4VUp/exec');
 function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
-const reset=()=>{const g=S&&S.g||'m';S={g,v:'start',i:0,a:[],tm:[],mode:'self',kid:null,fb:null,al:[],alOpen:null,alWho:null,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),saved:false,recs:[]}};
+const reset=()=>{const g=S&&S.g||'m';S={g,v:'start',i:0,a:[],tm:[],mode:'self',kid:null,fb:null,op:null,al:[],alOpen:null,alWho:null,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),saved:false,recs:[]}};
 reset();
 const app=document.getElementById('app'),prog=document.getElementById('prog');
 function rgView(i){const bk=`<button class="back" data-prev>← 이전 질문</button>`;
@@ -278,9 +279,13 @@ function result(){const r=score(S.a),t={...T[r.w],sh:gw(T[r.w].sh)},kid=S.kid,wh
  <h3>${rgName}에서 해 볼 만한 활동</h3>${recHtml}${go}
  <h3>결과가 ${who==='저'?'저와':esc(who)+'와'} 맞나요?</h3><div class="fb">${['맞다','반쯤','아니다'].map((x,n)=>`<button class="opt ${S.fb===n?'on':''}" data-fb="${n}">${x}</button>`).join('')}</div>${S.fb!=null?'<p class="muted" style="margin-top:10px">고맙습니다. 다음 버전에 꼭 반영할게요.</p>':''}
  ${SUPPORT_URL?`<div class="support"><b>도움이 되셨나요?</b><p>혼자 만들고 있는 서비스예요. 커피 한 잔 값 후원은 아직 조사 못 한 동네를 늘리는 데 쓸게요.</p><a class="btn sun" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">커피 한 잔 후원하기</a></div>`:''}
+ <section class="opcard" id="opCard" data-res="${esc(t.n)}" data-rg="${esc(rgName)}">${S.op&&S.op.sent?'<h3>고맙습니다</h3><p>보내 주신 의견은 하나하나 읽고 반영할게요.</p>':`<h3>써 보니 어떠셨어요?</h3><p>불편했던 점, 빠진 동네·기관, 바라는 기능 뭐든 좋아요.</p><div class="chips">${['빠진 활동이 있어요','정보가 틀려요','이런 기능이 있으면','좋았어요'].map(x=>`<button data-opk="${x}" class="${S.op&&S.op.k===x?'on':''}" aria-pressed="${!!(S.op&&S.op.k===x)}">${x}</button>`).join('')}</div><textarea id="opT" maxlength="500" placeholder="자세히 적어 주세요 (선택)">${esc(S.op&&S.op.t||'')}</textarea><button class="btn" id="opB" data-opsend ${S.op&&(S.op.k||S.op.t.trim())?'':'disabled'}>의견 보내기</button>`}</section>
  <div class="row"><button class="btn sec" data-go="start">처음부터 다시</button></div>
  <p class="note">현재 시험판입니다<br>데이터 업데이트 2026.12.06<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
+app.addEventListener('input',e=>{if(e.target.id==='opT'){S.op=S.op||{k:'',t:'',sent:false};S.op.t=e.target.value;const b=document.getElementById('opB');if(b)b.disabled=!(S.op.k||S.op.t.trim())}});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.opk!=null){S.op=S.op||{k:'',t:'',sent:false};S.op.k=S.op.k===d.opk?'':d.opk;app.querySelectorAll('[data-opk]').forEach(x=>{const on=x.dataset.opk===S.op.k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});document.getElementById('opB').disabled=!(S.op.k||S.op.t.trim());return}
+ if('opsend' in d){const c=document.getElementById('opCard');if(!S.op||!(S.op.k||S.op.t.trim()))return;send({type:'opinion',kind:S.op.k,text:S.op.t.trim(),result:c.dataset.res,region:c.dataset.rg,gender:S.g==='f'?'엄마':'아빠'});S.op.sent=true;c.innerHTML='<h3>고맙습니다</h3><p>보내 주신 의견은 하나하나 읽고 반영할게요.</p>';return}
  if('home' in d){if(confirm('처음으로 돌아갈까요? 답한 내용은 지워져요.')){reset();view()}return}
  if(b.classList.contains('back')&&HOK&&HP>0){history.back();return}
  if(d.go){const g=d.go;if(g==='start'){reset();}else if(g==='self'){S.mode='self';S.v='q';S.i=0;S.a=[];S.tm=[];S.pv=null;S.rgOther=''}else if(g==='kid'){S.mode='kid';S.kid={par:PAR(),name:'',t:null,a:[],qi:0};S.v='kid1'}else if(g==='kid1'||g==='kid2'||g==='hand')S.v=g;else if(g==='kidqb'){S.kid.qi--;S.v='kidq'}else if(g==='q0'){S.v='q';S.i=0;S.a=[];S.tm=[];S.pv=null;S.rgOther=''}view();return}
