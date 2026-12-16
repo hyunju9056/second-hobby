@@ -74,6 +74,11 @@ if save_url: t = t.replace('__SAVE_URL__', save_url)
 kakao = json.load(open(cfg)).get('kakao_js_key', '') if os.path.exists(cfg) else ''
 if kakao and re.fullmatch(r'[0-9a-f]{32}', kakao): t = t.replace('__KAKAO__', kakao)
 support = json.load(open(cfg)).get('support_url', '') if os.path.exists(cfg) else ''
+# Supabase: 테스트 결과 저장용 공개 키(publishable)만. 비밀 키(sb_secret_, service_role)는 절대 넣지 않음
+sb_url = json.load(open(cfg)).get('supabase_url', '') if os.path.exists(cfg) else ''
+sb_key = json.load(open(cfg)).get('supabase_publishable_key', '') if os.path.exists(cfg) else ''
+if re.fullmatch(r'https://[a-z0-9]{20}\.supabase\.co', sb_url or '') and re.fullmatch(r'sb_publishable_[A-Za-z0-9_-]+', sb_key or ''):
+    t = t.replace('__SB_URL__', sb_url).replace('__SB_KEY__', sb_key)
 if re.match(r'https://(toss\.me|qr\.kakaopay\.com|link\.kakaopay\.com)/', support or ''): t = t.replace('__SUPPORT__', support)
 
 # 유형별 공유 주소 /t/<유형>/, /t/<유형>-f/ : 카톡 미리보기에 유형 그림이 뜨고, 열면 첫 화면으로 보냄

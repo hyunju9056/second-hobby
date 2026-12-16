@@ -11,6 +11,7 @@
 - `characters/*.svg`: 유형 그림 (`{유형}.svg` 아빠, `{유형}_f.svg` 엄마)
 - `config.json`: 응답을 받는 구글 Apps Script 주소
 - `Code.gs`: 구글 시트에 붙이는 Apps Script (응답 저장만 담당)
+- 테스트 결과는 Supabase(이자세이버 프로젝트)의 `second_life_responses` 표에도 한 벌 저장됩니다. 이름·연락처는 넣지 않고, 사이트에는 공개 키(publishable)만 들어갑니다(`config.json`). 익명 방문자는 쓰기만 되고 읽기는 안 됩니다.
 
 ## 데이터를 고친 뒤
 ```

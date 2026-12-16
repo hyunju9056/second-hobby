@@ -203,7 +203,10 @@ const KAKAO_KEY=(k=>k.startsWith('__')?'':k)('__KAKAO__');
 const SUPPORT_URL=(u=>u.startsWith('__')?'':u)('__SUPPORT__');
 const TODAY=(d=>d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'))(new Date());
 const SAVE_URL=(u=>u.startsWith('__')?'':u)('__SAVE_URL__');
-function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
+const SB_URL=(u=>u.startsWith('__')?'':u)('__SB_URL__'),SB_KEY=(k=>k.startsWith('__')?'':k)('__SB_KEY__');
+// 테스트 결과만 Supabase(second_life_responses)에도 한 벌 저장. 실패해도 화면엔 영향 없음. 자녀 이름은 보내지 않음.
+function sbSave(o){if(!SB_URL||!SB_KEY||o.type!=='response')return;try{const c=v=>v===''||v==null?null:String(v);fetch(SB_URL+'/rest/v1/second_life_responses',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify({rid:c(o.rid),ver:c(o.ver),ref:c(o.ref),mode:c(o.mode),gender:c(o.gender),kid_par:c(o.kidPar),kid_type:c(o.kidType),kid_hits:o.kidHits===''||o.kidHits==null?null:+o.kidHits,result:c(o.result),second:c(o.second),scores:c(o.scores),region:c(o.region)&&String(o.region).slice(0,100),dist:c(o.dist),budget:c(o.budget),times:c(o.times),body:c(o.body),answers:c(o.answers),recs:c(o.recs)&&String(o.recs).slice(0,1000)}),keepalive:true}).catch(()=>{})}catch(_){}}
+function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;sbSave(o);if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
 const reset=()=>{const g=S&&S.g||'m';S={g,v:'start',i:0,a:[],tm:[],mode:'self',kid:null,fb:null,op:null,al:[],alOpen:null,alWho:null,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),saved:false,recs:[]}};
 reset();
 const app=document.getElementById('app'),prog=document.getElementById('prog');

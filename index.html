@@ -203,7 +203,10 @@ const KAKAO_KEY=(k=>k.startsWith('__')?'':k)('924e3bb32af9a7d5536c526400284c7e')
 const SUPPORT_URL=(u=>u.startsWith('__')?'':u)('__SUPPORT__');
 const TODAY=(d=>d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'))(new Date());
 const SAVE_URL=(u=>u.startsWith('__')?'':u)('https://script.google.com/macros/s/AKfycbzzOQNg-JPmo9gYM_G62s7RmykN6vb2vO_B37KPxq6Oeosm9tROKsfG1-4FeIAR4VUp/exec');
-function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
+const SB_URL=(u=>u.startsWith('__')?'':u)('https://jgaunljqbxzfqnsooyfe.supabase.co'),SB_KEY=(k=>k.startsWith('__')?'':k)('sb_publishable_HILyIa_XHQuAXBDnyMIPXQ_KlYqJvpw');
+// 테스트 결과만 Supabase(second_life_responses)에도 한 벌 저장. 실패해도 화면엔 영향 없음. 자녀 이름은 보내지 않음.
+function sbSave(o){if(!SB_URL||!SB_KEY||o.type!=='response')return;try{const c=v=>v===''||v==null?null:String(v);fetch(SB_URL+'/rest/v1/second_life_responses',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,Prefer:'return=minimal'},body:JSON.stringify({rid:c(o.rid),ver:c(o.ver),ref:c(o.ref),mode:c(o.mode),gender:c(o.gender),kid_par:c(o.kidPar),kid_type:c(o.kidType),kid_hits:o.kidHits===''||o.kidHits==null?null:+o.kidHits,result:c(o.result),second:c(o.second),scores:c(o.scores),region:c(o.region)&&String(o.region).slice(0,100),dist:c(o.dist),budget:c(o.budget),times:c(o.times),body:c(o.body),answers:c(o.answers),recs:c(o.recs)&&String(o.recs).slice(0,1000)}),keepalive:true}).catch(()=>{})}catch(_){}}
+function send(o){o.ver=VER;o.ref=REF;o.rid=S.rid;sbSave(o);if(GS){try{GS.withFailureHandler(()=>{}).saveRow(o)}catch(_){}}else if(SAVE_URL){try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o),keepalive:true}).catch(()=>{})}catch(_){}}}
 const reset=()=>{const g=S&&S.g||'m';S={g,v:'start',i:0,a:[],tm:[],mode:'self',kid:null,fb:null,op:null,al:[],alOpen:null,alWho:null,rid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),saved:false,recs:[]}};
 reset();
 const app=document.getElementById('app'),prog=document.getElementById('prog');
@@ -253,7 +256,7 @@ function view(){const v=S.v;let h='';
  <button class="go" data-go="self"><span class="tx"><span>나한테 맞는 놀거리<br>찾기 시작!</span><small>질문 15개 · 3분 · 가족이랑 공유하기</small></span><span class="ar" aria-hidden="true">→</span></button></section>
  <p class="oneline">결과로 <b>내 유형</b>과 <b>동네 활동</b>을 알려 드리고, 모집이 닫혀 있으면 <b>시작될 때 알림</b>까지 드려요.</p>
  <section class="kidbox" aria-label="자녀용"><p class="kk">자녀분이신가요?</p><h3>부모님 유형, 먼저 맞혀 보세요</h3><p>부모님 유형을 예측하고 폰을 건네 드리면, 누가 더 잘 아는지 바로 나와요. 함께 가 볼 활동도 있어요.</p><button class="btn sec" data-go="kid">부모님 유형 맞혀 보기 →</button></section>
- <p class="note">현재 시험판입니다<br>데이터 업데이트 2026.12.12<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
+ <p class="note">현재 시험판입니다<br>데이터 업데이트 2026.12.16<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
  else if(v==='kid1'){setProg(1,5,'자녀 예측 1/5');h=`<h2>누구의 유형을 맞혀 볼까요?</h2><div class="opts two" id="par"><button class="opt ${S.kid.par==='아빠'?'on':''}" data-par="아빠">아빠</button><button class="opt ${S.kid.par==='엄마'?'on':''}" data-par="엄마">엄마</button></div>
  <h3>부모님이 부르는 내 이름</h3><input type="text" id="kn" maxlength="10" placeholder="예: 현주" value="${esc(S.kid.name)}"><p class="muted" style="margin-top:8px">결과 화면에 "○○이의 예측"으로 나와요.</p><div class="row"><button class="btn" data-next="kid2">다음</button></div><button class="back" data-go="start">← 처음으로</button>`}
  else if(v==='kid2'){setProg(2,5,'자녀 예측 2/5');h=`<h2>우리 ${esc(S.kid.par)}는 무슨 유형일까요?</h2><div class="opts two">${K.map(k=>`<button class="opt ${S.kid.t===k?'on':''}" data-kt="${k}">${T[k].n}<small>${esc(T[k].l)}</small></button>`).join('')}</div><button class="back" data-go="kid1">← 이전</button>`}
@@ -282,7 +285,7 @@ function result(){const r=score(S.a),t={...T[r.w],sh:gw(T[r.w].sh)},kid=S.kid,wh
  ${SUPPORT_URL?`<div class="support"><b>도움이 되셨나요?</b><p>혼자 만들고 있는 서비스예요. 커피 한 잔 값 후원은 아직 조사 못 한 동네를 늘리는 데 쓸게요.</p><a class="btn sun" href="${esc(SUPPORT_URL)}" target="_blank" rel="noopener">커피 한 잔 후원하기</a></div>`:''}
  <section class="opcard" id="opCard" data-res="${esc(t.n)}" data-rg="${esc(rgName)}">${S.op&&S.op.sent?'<h3>고맙습니다</h3><p>보내 주신 의견은 하나하나 읽고 반영할게요.</p>':`<h3>써 보니 어떠셨어요?</h3><p>불편했던 점, 빠진 동네·기관, 바라는 기능 뭐든 좋아요.</p><div class="chips">${['빠진 활동이 있어요','정보가 틀려요','이런 기능이 있으면','좋았어요'].map(x=>`<button data-opk="${x}" class="${S.op&&S.op.k===x?'on':''}" aria-pressed="${!!(S.op&&S.op.k===x)}">${x}</button>`).join('')}</div><textarea id="opT" maxlength="500" placeholder="자세히 적어 주세요 (선택)">${esc(S.op&&S.op.t||'')}</textarea><button class="btn" id="opB" data-opsend ${S.op&&(S.op.k||S.op.t.trim())?'':'disabled'}>의견 보내기</button>`}</section>
  <div class="row"><button class="btn sec" data-go="start">처음부터 다시</button></div>
- <p class="note">현재 시험판입니다<br>데이터 업데이트 2026.12.12<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
+ <p class="note">현재 시험판입니다<br>데이터 업데이트 2026.12.16<br>정확한 정보는 기관에 직접 확인해 주세요.</p></div>`}
 app.addEventListener('input',e=>{if(e.target.id==='opT'){S.op=S.op||{k:'',t:'',sent:false};S.op.t=e.target.value;const b=document.getElementById('opB');if(b)b.disabled=!(S.op.k||S.op.t.trim())}});
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.opk!=null){S.op=S.op||{k:'',t:'',sent:false};S.op.k=S.op.k===d.opk?'':d.opk;app.querySelectorAll('[data-opk]').forEach(x=>{const on=x.dataset.opk===S.op.k;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});document.getElementById('opB').disabled=!(S.op.k||S.op.t.trim());return}
